@@ -11,6 +11,7 @@ import {
   ToggleButton,
 } from "@onlyoffice/apps-ui-kit";
 import {
+  isPluginApiError,
   useCurrentUser,
   usePluginActions,
   usePluginAPI,
@@ -59,7 +60,11 @@ const toast = (type: ToastType, title: string): IMessage => ({
   toastProps: [{ type, title }],
 });
 
-const useEntityNames = (list: TAccessList, ids: string[]) => {
+const useEntityNames = (
+  list: TAccessList,
+  ids: string[],
+  onGone: (id: string) => void,
+) => {
   const api = usePluginAPI();
   const [names, setNames] = useState<Record<string, string>>({});
   const requested = useRef(new Set<string>());
@@ -74,9 +79,13 @@ const useEntityNames = (list: TAccessList, ids: string[]) => {
         .get<{ displayName?: string; name?: string }>(ENTITY_PATHS[list](id))
         .then(
           (entity) => entity.displayName ?? entity.name ?? id,
-          () => id,
+          (error) =>
+            isPluginApiError(error) && error.status === 404 ? null : id,
         )
-        .then((name) => setNames((prev) => ({ ...prev, [id]: name })));
+        .then((name) => {
+          if (name === null) onGone(id);
+          else setNames((prev) => ({ ...prev, [id]: name }));
+        });
     }
   }, [ids]);
 
@@ -98,7 +107,7 @@ const AccessList = ({
   onAdd: () => void;
   onRemove: (id: string) => void;
 }) => {
-  const names = useEntityNames(list, ids);
+  const names = useEntityNames(list, ids, onRemove);
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -209,9 +218,11 @@ const AccessSettings = () => {
         />
       </div>
       <Text fontSize="12px" lineHeight="16px">
-        {access.restricted
-          ? "Only the people and the members of the groups below see Deals in the sidebar and on the Home page."
-          : "Everyone sees Deals in the sidebar and on the Home page."}
+        {!access.restricted
+          ? "Everyone sees Deals in the sidebar and on the Home page."
+          : nobody
+            ? "No one is listed, so no one sees Deals. Add people or groups below."
+            : "Only the people and the members of the groups below see Deals in the sidebar and on the Home page."}
       </Text>
       {access.restricted ? (
         <>
@@ -231,11 +242,6 @@ const AccessSettings = () => {
             onAdd={() => pick("users")}
             onRemove={(id) => remove("users", id)}
           />
-          {nobody ? (
-            <Text fontSize="12px" color="var(--color-scheme-main-error, red)">
-              No one is listed, so no one will see Deals.
-            </Text>
-          ) : null}
         </>
       ) : null}
     </div>
