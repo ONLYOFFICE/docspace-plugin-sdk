@@ -99,7 +99,6 @@ const AccessList = ({
   addLabel,
   onAdd,
   onRemove,
-  onGone,
 }: {
   list: TAccessList;
   ids: string[];
@@ -107,9 +106,8 @@ const AccessList = ({
   addLabel: string;
   onAdd: () => void;
   onRemove: (id: string) => void;
-  onGone: (id: string) => void;
 }) => {
-  const names = useEntityNames(list, ids, onGone);
+  const names = useEntityNames(list, ids, onRemove);
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -173,18 +171,11 @@ const AccessSettings = () => {
     });
   }, [settings, access, dirty]);
 
-  const without = (list: TAccessList, id: string) => (prev: TAccess) => ({
-    ...prev,
-    [list]: prev[list].filter((item) => item !== id),
-  });
-
   const remove = (list: TAccessList, id: string) =>
-    setAccess(without(list, id));
-
-  const forget = (list: TAccessList, id: string) => {
-    setAccess(without(list, id));
-    setSaved(without(list, id));
-  };
+    setAccess((prev) => ({
+      ...prev,
+      [list]: prev[list].filter((item) => item !== id),
+    }));
 
   const pick = (list: TAccessList) =>
     showSelector({
@@ -242,7 +233,6 @@ const AccessSettings = () => {
             addLabel="Add groups"
             onAdd={() => pick("groups")}
             onRemove={(id) => remove("groups", id)}
-            onGone={(id) => forget("groups", id)}
           />
           <AccessList
             list="users"
@@ -251,7 +241,6 @@ const AccessSettings = () => {
             addLabel="Add people"
             onAdd={() => pick("users")}
             onRemove={(id) => remove("users", id)}
-            onGone={(id) => forget("users", id)}
           />
         </>
       ) : null}
