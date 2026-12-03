@@ -37,6 +37,9 @@
 - Add the "Profile tab" and "Profile field" scopes to `create-docspace-plugin`
 - Add the `workspace-app` sample: a sidebar entry with a Home page card and a widget, shown only
   to the people and groups chosen in its settings
+- Add `createOn` to the `config.json` written by `build-docspace-plugin`: the build time, shown as
+  the Last modified date of a plugin that comes with the portal; an upload replaces it with the
+  upload time
 
 ## Changed
 
