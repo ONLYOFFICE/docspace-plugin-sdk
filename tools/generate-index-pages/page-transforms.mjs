@@ -14,6 +14,10 @@ const SOURCE_REFERENCE =
 const PLUGIN_IMAGE_TAG =
   /<plugin-image\s+src=(["'])([^"']+)\1(\s+dark(?:=(["'])([^"']*)\4)?)?\s*\/>/g;
 const IN_PAGE_LINK = /\]\(#([^)\s]+)\)/g;
+// A `\|` right after a token that opens a type: a table cell, `(`, `:` or `=>`.
+const STRAY_UNION_OPENER = /(\(|(?<!\\)\| |: |=> ) ?\\\| /g;
+// A table's first cell, after the row anchor TypeDoc puts on member rows.
+const OPTIONAL_FIRST_CELL = /^(\| (?:<a id="[^"]+"><\/a> )?`[^`]+)\?`/;
 
 /**
  * The H2 names under which a page's main symbol may live: the file name
@@ -265,8 +269,9 @@ function raiseMainSymbolSubtree(content) {
 
 /**
  * Removes the stray `\|` TypeDoc leaves in front of the first member of a
- * union: on the line that opens a multi-line union, and after the `=>` of a
- * function type inside a table cell.
+ * multi-line union: on the line that opens it, and after the token that opens
+ * it once a table cell has collapsed it onto one line — the cell itself, the
+ * `(` of an array, the `:` of an object field or the `=>` of a function type.
  * @param {string} content
  */
 function fixUnionPipeArtifacts(content) {
@@ -289,7 +294,7 @@ function fixUnionPipeArtifacts(content) {
     const opensUnion = isUnionMember && !previousLineWasUnionMember;
 
     let updatedLine = opensUnion ? line.replace(/^(\s*)\\\| /, "$1") : line;
-    updatedLine = updatedLine.replaceAll("=> \\| ", "=> ");
+    updatedLine = updatedLine.replace(STRAY_UNION_OPENER, "$1");
 
     resultLines.push(updatedLine);
     previousLineWasUnionMember = isUnionMember;
@@ -313,6 +318,21 @@ function escapePipesInTableCells(content) {
         inlineCode.replace(/(?<!\\)\|/g, "\\|"),
       );
     })
+    .join("\n");
+}
+
+/**
+ * Drops the colon a block tag label carries when the tag renders as a heading.
+ * The locale keeps it for the table-cell form, `**Deprecated:** text`.
+ * @param {string} content
+ */
+function dropTrailingColonFromHeadings(content) {
+  return [...walkMarkdownLines(content)]
+    .map(({ line, insideCodeBlock }) =>
+      !insideCodeBlock && ANY_HEADING.test(line)
+        ? line.replace(/:\s*$/, "")
+        : line,
+    )
     .join("\n");
 }
 
@@ -387,6 +407,20 @@ function dropStrikethrough(content) {
     .join("\n");
 }
 
+/**
+ * Drops TypeDoc's optional `?` from the name in a table's first cell, as the
+ * Embed SDK docs do, so the row id applyApiTables derives from it is the bare
+ * name. Runs after dropStrikethrough, so a deprecated name carries no `~~`.
+ * @param {string} content
+ */
+function dropOptionalMarkers(content) {
+  return [...walkMarkdownLines(content)]
+    .map(({ line, insideCodeBlock }) =>
+      insideCodeBlock ? line : line.replace(OPTIONAL_FIRST_CELL, "$1`"),
+    )
+    .join("\n");
+}
+
 export const STRUCTURAL_TRANSFORMS = [
   hoistMainSection,
   moveSourceLinkToFrontmatter,
@@ -399,8 +433,10 @@ export const STRUCTURAL_TRANSFORMS = [
 export const CLEANUP_TRANSFORMS = [
   fixUnionPipeArtifacts,
   escapePipesInTableCells,
+  dropTrailingColonFromHeadings,
   fixInPageAnchors,
   ensureBlankLineBeforeHeadings,
   stripTrailingHorizontalRule,
   dropStrikethrough,
+  dropOptionalMarkers,
 ];

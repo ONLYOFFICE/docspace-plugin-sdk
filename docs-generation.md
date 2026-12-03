@@ -21,13 +21,12 @@ npm run docs        # full pipeline → docs/
 npm run docs:sync   # full pipeline + copy into ../api.onlyoffice.com
 ```
 
-`npm run docs` executes five steps in sequence (see `package.json`):
+`npm run docs` executes four steps in sequence (see `package.json`):
 
-1. **`tools/update-revision.mjs`** — reads the current Git branch and writes it into `typedoc.config.mjs` → `gitRevision`, so the `custom_edit_url` of every page points at the branch being documented.
-2. **`typedoc`** — parses the entry points and generates raw Markdown into `docs/`.
-3. **`tools/generate-index-pages/index.mjs`** — rewrites every generated page (see [Post-processing](#post-processing)) and builds an `index.md` per section.
-4. **`tools/flatten-sidebar.mjs`** — flattens and regroups the Docusaurus sidebar (see [Sidebar](#sidebar)).
-5. **`tools/update-sidebar.mjs`** — prefixes sidebar doc ids with the site path and reverts `gitRevision` back to `master`.
+1. **`typedoc`** — parses the entry points and generates raw Markdown into `docs/`.
+2. **`tools/generate-index-pages/index.mjs`** — rewrites every generated page (see [Post-processing](#post-processing)) and builds an `index.md` per section.
+3. **`tools/flatten-sidebar.mjs`** — flattens and regroups the Docusaurus sidebar (see [Sidebar](#sidebar)).
+4. **`tools/update-sidebar.mjs`** — prefixes sidebar doc ids with the site path.
 
 `npm run docs:sync` additionally runs `tools/sync-docs.mjs`, which replaces
 `../api.onlyoffice.com/site/docspace/plugins-sdk/usage-sdk/coding-plugin` with the content of `docs/`, dropping the root `index.md`.
@@ -79,7 +78,7 @@ The full configuration is `typedoc.config.mjs`. The options that define the look
 | `enumMembersFormat` | `"list"` | Enum members stay a list: their descriptions carry `@example` fences, which cannot live in a table cell |
 | `tableColumnSettings` | `{ hideSources: true }` | No per-member source column; the page-level source reference becomes `custom_edit_url` instead |
 | `excludeInternal` / `excludePrivate` / `excludeProtected` | `true` | `@internal` symbols never appear in the output |
-| `sourceLinkTemplate` | GitHub blob URL with `{gitRevision}`, no line anchor | The file URL that becomes `custom_edit_url`; revision is set by `update-revision.mjs`, reverted to `master` by `update-sidebar.mjs` |
+| `sourceLinkTemplate` | GitHub blob URL with `{gitRevision}`, no line anchor | The file URL that becomes `custom_edit_url`; `gitRevision` is fixed to `master`, whatever branch the docs are built from |
 | `githubPages` | `false` | Keeps TypeDoc from dropping a `.nojekyll` that `docs:sync` would carry into the site repo |
 | `commentStyle` | `"jsdoc"` | Only `/** */` comments are picked up |
 | `tsconfig` | `"tsconfig.docs.json"` | The build splits `src` across two projects (`tsconfig.json` excludes `src/react`, which `tsconfig.react.json` builds on its own). TypeDoc cannot document files outside its project, so the docs run uses a third project that covers all of `src` and emits nothing |
@@ -96,7 +95,7 @@ Layout of `tools/`:
 - `generate-index-pages/api-tables.mjs` — wraps member tables in `<APITable>`, swaps the anchor scheme (needs all pages at once)
 - `generate-index-pages/section-index.mjs` — `index.md` per section
 - `constants/sections.mjs` — section titles, prose and table config for the index pages
-- `flatten-sidebar.mjs`, `update-sidebar.mjs`, `update-revision.mjs`, `sync-docs.mjs` — sidebar, revision and sync steps
+- `flatten-sidebar.mjs`, `update-sidebar.mjs`, `sync-docs.mjs` — sidebar and sync steps
 
 ### Structural transforms (order matters)
 
@@ -113,18 +112,20 @@ Layout of `tools/`:
 
 ### Cleanup transforms
 
-1. `fixUnionPipeArtifacts` — strips the stray `\|` TypeDoc leaves before the first member of a multi-line union.
+1. `fixUnionPipeArtifacts` — strips the stray `\|` TypeDoc leaves before the first member of a multi-line union, including where a table cell collapses it onto one line (after the cell start, `(`, `:` or `=>`).
 2. `escapePipesInTableCells` — escapes `|` inside inline code in table cells (an unescaped pipe from a comment breaks the row).
-3. `fixInPageAnchors` — drops stale `-N` dedup suffixes from in-page hash links; warns about anchors that resolve to nothing.
-4. `ensureBlankLineBeforeHeadings` — restores the blank line MDX requires before a heading.
-5. `stripTrailingHorizontalRule` — removes a dangling `***` left at the end of a page by `hoistMainSection`.
-6. `dropStrikethrough` removes the strikethrough TypeDoc puts on deprecated names. Page titles feed the sidebar and the section index tables, where it would show as literal markers; the deprecation stays in the text.
+3. `dropTrailingColonFromHeadings` — drops the colon from a block tag heading (`Deprecated`, `Remarks`). The locale sets the labels with a colon for the table-cell form, `**Deprecated:** text`, and TypeDoc uses the same label for both.
+4. `fixInPageAnchors` — drops stale `-N` dedup suffixes from in-page hash links; warns about anchors that resolve to nothing.
+5. `ensureBlankLineBeforeHeadings` — restores the blank line MDX requires before a heading.
+6. `stripTrailingHorizontalRule` — removes a dangling `***` left at the end of a page by `hoistMainSection`.
+7. `dropStrikethrough` removes the strikethrough TypeDoc puts on deprecated names. Page titles feed the sidebar and the section index tables, where it would show as literal markers; the deprecation stays in the text.
+8. `dropOptionalMarkers` — drops TypeDoc's optional `?` from the name in a table's first cell (`` `usersTypes` ``, not `` `usersTypes?` ``), as in the Embed SDK docs. The APITable row id is then the bare name; a member's description says when it can be omitted.
 
 ### APITable wrapping
 
 `applyApiTables` (`api-tables.mjs`) runs last, after the cleanup transforms have validated the original anchors. It wraps every member table (a table whose rows carry TypeDoc's `<a id>` anchors) in the docs site's `<APITable>` component (a plain JSX tag pair plus a one-line import), strips the `<a id>` anchors, and rewrites all fragment links to the ids the component derives at runtime:
 
-- the row id is the **literal text of the first cell** (case-sensitive, `?` included for optional members): `<a id="onclick">` becomes `#onClick`, `<a id="primary">` becomes `#primary?`;
+- the row id is the **literal text of the first cell** (case-sensitive): `<a id="onclick">` becomes `#onClick`, `<a id="primary">` becomes `#primary` — `dropOptionalMarkers` has already taken TypeDoc's optional `?` off the name, as in the Embed SDK docs;
 - on pages where row names collide across tables, every table gets a `name="Symbol"` prop and ids become `Symbol-member` (e.g. `#IMessage-actions` in `utils.md`);
 - the component makes rows clickable and highlights the row targeted by the URL hash;
 - enum pages are unaffected — enum members render as a list, their anchors stay heading slugs.
@@ -148,7 +149,7 @@ For every section in `tools/constants/sections.mjs` (`components`, `items`, `plu
 - sorts categories before docs, alphabetically within each;
 - relabels items with the H1 of the generated page when it differs from the file name (e.g. `Utility` → `FilterType`).
 
-`update-sidebar.mjs` then prefixes every doc id with `docspace/plugins-sdk/usage-sdk` and reverts `gitRevision` to `master`.
+`update-sidebar.mjs` then prefixes every doc id with `docspace/plugins-sdk/usage-sdk`.
 
 ## Writing documentation comments
 
@@ -206,7 +207,6 @@ Conventions:
 
 - `docs/` is regenerated from scratch (`cleanOutputDir: true`) and gitignored — manual edits are lost; fix the JSDoc or a `tools/` script.
 - The `tools/` transforms are regex-based rewrites of TypeDoc's Markdown; a TypeDoc/plugin version bump can silently change the output shape and break them — diff `docs/` against a pre-bump run.
-- `update-revision.mjs` mutates `typedoc.config.mjs` and `update-sidebar.mjs` reverts it. An interrupted run can leave `gitRevision` on your branch name — re-run `npm run docs` or reset it to `master` before committing.
 - Barrel `index.ts` files are excluded on purpose; adding one as an entry point duplicates every symbol.
 - `docs:sync` requires the `api.onlyoffice.com` checkout as a sibling directory of the repo.
 
