@@ -89,6 +89,7 @@ async function buildPlugin() {
     nameLocale: jsonDataObj.nameLocale || {},
     version: jsonDataObj.version || DEFAULT_PLUGIN_VERSION,
     minDocSpaceVersion: sdkInfo.minDocSpaceVersion || "",
+    createOn: new Date().toISOString(),
     description: jsonDataObj.description || "",
     descriptionLocale: jsonDataObj.descriptionLocale || {},
     license: jsonDataObj.license || "",
