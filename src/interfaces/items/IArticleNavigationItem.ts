@@ -52,6 +52,8 @@ export interface IDashboardCard {
  * [`Actions.updateArticleNavigationItems`](../../enums/Actions.md#updatearticlenavigationitems)
  * to apply the change to the sidebar.
  *
+ * <plugin-image src="article-navigation-item.png" dark />
+ *
  * :::info
  * The section page is a full portal page, not a panel. The component is
  * rendered inside the ONLYOFFICE Apps application tree, so it inherits the portal theme.
