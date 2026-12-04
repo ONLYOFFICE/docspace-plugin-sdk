@@ -210,9 +210,9 @@ export interface IArticleNavigationItem {
   dashboardCard?: IDashboardCard;
 
   /**
-   * Shows the item as a card on the Developer Tools overview as well, next to the portal's own
-   * tools. The card opens the item's Developer Tools page, so `appears` must list
-   * `Section.DeveloperTools`; otherwise the item has no card there.
+   * Shows the item as a card on the Developer Tools overview as well, after the portal's own
+   * tools, to everyone who sees the item there. The card is shown only when `appears` lists
+   * `Section.DeveloperTools`.
    */
   developerToolsCard?: IDashboardCard;
 }
