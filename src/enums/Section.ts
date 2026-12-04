@@ -20,7 +20,7 @@
  * Defines the portal sections in which an article navigation item or an article widget can appear.
  * Pass one or more values in the `appears` array on [`IArticleNavigationItem`](../interfaces/items/IArticleNavigationItem.md)
  * or [`IArticleWidgetItem`](../interfaces/items/IArticleWidgetItem.md)
- * to restrict visibility. When omitted, the item is shown in all sections.
+ * to restrict visibility. When omitted, the item is shown in Files, Accounts and Settings.
  */
 export enum Section {
   /** The main Files section of the portal */
@@ -30,5 +30,11 @@ export enum Section {
   Accounts = "Accounts",
 
   /** The Portal Settings section */
-  Settings = "Settings"
+  Settings = "Settings",
+
+  /**
+   * The Developer Tools section. An item appears there only when `appears` lists it:
+   * an item without `appears` stays out of Developer Tools.
+   */
+  DeveloperTools = "DeveloperTools"
 }

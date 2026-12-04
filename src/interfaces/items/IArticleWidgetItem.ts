@@ -104,7 +104,8 @@ export interface IArticleWidgetItem {
 
   /**
    * The sections in which the widget is displayed.
-   * If omitted, the widget is visible in all sections.
+   * If omitted, the widget is visible in Files, Accounts and Settings:
+   * Developer Tools shows it only when `Section.DeveloperTools` is listed.
    */
   appears?: Section[];
 
