@@ -23,9 +23,12 @@ import { IThemeItem } from "../items/IThemeItem";
  * the light and dark themes on the Interface theme tab of the profile. The themes of a plugin
  * installed for the whole portal also appear as preview tabs in Customization, Appearance.
  *
- * The portal reads the themes after `onLoadCallback`, after each `setAdminPluginSettingsValue` and
- * after each `Actions.updateStatus` the plugin returns, so a palette may be built from the plugin's
- * settings. To redraw a theme at any other time, return `Actions.updateStatus`.
+ * The portal reads the themes after `onLoadCallback`, after the stored settings reach
+ * [`setAdminPluginSettingsValue`](ISettingsPlugin.md#setadminpluginsettingsvalue), after
+ * [`save`](../../react/settings.md#save) in the React settings client and on every
+ * [`Actions.updateStatus`](../../enums/Actions.md#updatestatus), so a palette may be built from the
+ * plugin's settings. A save through `Actions.saveSettings` is not among them: return
+ * `Actions.updateStatus` with it, and whenever else a theme changes.
  */
 export interface IThemePlugin {
   /** The themes, keyed by their `key`. */
