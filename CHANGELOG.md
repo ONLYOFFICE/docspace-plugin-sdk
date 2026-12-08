@@ -4,6 +4,10 @@
 
 ## Added
 
+- Add the `Theme` scope: `IThemePlugin` and `IThemeItem` — interface themes drawn over the
+  light or the dark theme of the portal (`ThemeBase`) with a palette of colors by role
+  (`IThemePalette`), picked on the Interface theme tab of the profile and, for a plugin
+  installed for the whole portal, shown as preview tabs in Customization, Appearance
 - Add `Actions.showHtmlInFrame` with `IMessage.htmlFrameProps` (`IHtmlFrame`), and
   `showHtmlInFrame` in `PluginActions` — show HTML a plugin does not control (a mail body,
   an HTML file) in one of its frames on the portal's html-frame page, where its images,

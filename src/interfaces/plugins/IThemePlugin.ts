@@ -1,0 +1,45 @@
+/**
+ * (c) Copyright Ascensio System SIA 2026
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * @license
+ */
+
+import { IThemeItem } from "../items/IThemeItem";
+
+/**
+ * Describes a plugin that adds interface themes to the portal. Each theme appears as a card next to
+ * the light and dark themes on the Interface theme tab of the profile. The themes of a plugin
+ * installed for the whole portal also appear as preview tabs in Customization, Appearance.
+ *
+ * The portal reads the themes after `onLoadCallback`, after each `setAdminPluginSettingsValue` and
+ * after each `Actions.updateStatus` the plugin returns, so a palette may be built from the plugin's
+ * settings. To redraw a theme at any other time, return `Actions.updateStatus`.
+ */
+export interface IThemePlugin {
+  /** The themes, keyed by their `key`. */
+  themeItems: Map<string, IThemeItem>;
+
+  /**
+   * Add a theme to the plugin's collection.
+   * @param item - The theme to add
+   */
+  addThemeItem(item: IThemeItem): void;
+
+  /**
+   * Get all the themes provided by the plugin.
+   * @returns A Map containing all registered themes
+   */
+  getThemeItems(): Map<string, IThemeItem>;
+}
