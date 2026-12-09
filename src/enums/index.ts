@@ -38,6 +38,7 @@ import { SelectorType } from "./Selector";
 import { FilterType } from "./Utility";
 import { RoomSearchArea, RoomsType } from "./Rooms";
 import { Section } from "./Section";
+import { SettingsSection } from "./SettingsSection";
 
 export {
   Actions,
@@ -56,5 +57,6 @@ export {
   FilterType,
   RoomSearchArea,
   RoomsType,
-  Section
+  Section,
+  SettingsSection
 };

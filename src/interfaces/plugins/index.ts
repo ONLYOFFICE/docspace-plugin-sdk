@@ -80,6 +80,7 @@ import { IDashboardWidgetPlugin } from "./IDashboardWidgetPlugin";
 import { IArticleWidgetPlugin } from "./IArticleWidgetPlugin";
 import { IProfileTabPlugin } from "./IProfileTabPlugin";
 import { IProfileFieldPlugin } from "./IProfileFieldPlugin";
+import { ISettingsTabPlugin } from "./ISettingsTabPlugin";
 
 export {
   IPlugin,
@@ -98,4 +99,5 @@ export {
   IArticleWidgetPlugin,
   IProfileTabPlugin,
   IProfileFieldPlugin,
+  ISettingsTabPlugin,
 };

@@ -35,6 +35,11 @@
   profile card, `Actions.updateProfileFieldItems` and `PluginActions.updateProfileFieldItems` to
   redraw them
 - Add the "Profile tab" and "Profile field" scopes to `create-docspace-plugin`
+- Add the `SettingsTab` scope: `ISettingsTabPlugin` and `ISettingsTabItem` — React tabs in the
+  Customization, Security, Backup, Integration and AI sections of the portal settings, picked
+  with `SettingsSection`; `Actions.updateSettingsTabItems` and
+  `PluginActions.updateSettingsTabItems` to redraw them
+- Add the "Settings tab" scope to `create-docspace-plugin`
 - Add the `workspace-app` sample: a sidebar entry with a Home page card and a widget, shown only
   to the people and groups chosen in its settings
 - Add `createOn` to the `config.json` written by `build-docspace-plugin`: the build time, shown as

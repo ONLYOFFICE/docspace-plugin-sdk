@@ -32,7 +32,8 @@ import {
   IDashboardWidgetPlugin,
   IArticleWidgetPlugin,
   IProfileTabPlugin,
-  IProfileFieldPlugin
+  IProfileFieldPlugin,
+  ISettingsTabPlugin
 } from "./interfaces/plugins";
 
 import {
@@ -49,6 +50,7 @@ import {
   IArticleWidgetItem,
   IProfileTabItem,
   IProfileFieldItem,
+  ISettingsTabItem,
   IFileItem,
   File
 } from "./interfaces/items";
@@ -72,7 +74,8 @@ import {
   FilterType,
   RoomSearchArea,
   RoomsType,
-  Section
+  Section,
+  SettingsSection
 } from "./enums";
 
 import {
@@ -156,6 +159,7 @@ export {
   IArticleWidgetItem,
   IProfileTabItem,
   IProfileFieldItem,
+  ISettingsTabItem,
   IFilePlugin,
   IPostMessagePlugin,
   IArticleButtonPlugin,
@@ -164,6 +168,7 @@ export {
   IArticleWidgetPlugin,
   IProfileTabPlugin,
   IProfileFieldPlugin,
+  ISettingsTabPlugin,
   IContextMenuItem,
   IInfoPanelItem,
   IInfoPanelSubMenu,
@@ -235,6 +240,7 @@ export {
   SelectorType,
   FilterType,
   Section,
+  SettingsSection,
   TSelector,
   TBaseSelector,
   TFilesSelector,
