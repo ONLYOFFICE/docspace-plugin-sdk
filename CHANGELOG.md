@@ -40,6 +40,8 @@
 - Add `createOn` to the `config.json` written by `build-docspace-plugin`: the build time, shown as
   the Last modified date of a plugin that comes with the portal; an upload replaces it with the
   upload time
+- Add `withAIChat` to `TFilesSelector` — the root level lists the AI chat section where the
+  portal offers it; without it the section is not listed, as its rooms accept only some file types
 
 ## Changed
 
