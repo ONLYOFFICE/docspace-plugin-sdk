@@ -40,6 +40,7 @@ import { getDashboardWidgetTemp } from "./helpers/dashboardWidget.js";
 import { getArticleWidgetTemp } from "./helpers/articleWidget.js";
 import { getProfileTabTemp } from "./helpers/profileTab.js";
 import { getProfileFieldTemp } from "./helpers/profileField.js";
+import { getInfoPanelWidgetTemp } from "./helpers/infoPanelWidget.js";
 
 const CURR_DIR = process.cwd();
 
@@ -132,6 +133,7 @@ export default plugin;
         const withArticleWidget = scopes.includes("ArticleWidget");
         const withProfileTab = scopes.includes("ProfileTab");
         const withProfileField = scopes.includes("ProfileField");
+        const withInfoPanelWidget = scopes.includes("InfoPanelWidget");
 
         const { apiVars, apiMeth, IApiPlugin } = getApiTemp(withApi);
         const { settingsVars, settingsMeth, ISettingsPlugin, ISettings } =
@@ -210,6 +212,12 @@ export default plugin;
           profileFieldVars,
           profileFieldMeth,
         } = getProfileFieldTemp(withProfileField);
+        const {
+          IInfoPanelWidgetPlugin,
+          IInfoPanelWidgetItem,
+          infoPanelWidgetVars,
+          infoPanelWidgetMeth,
+        } = getInfoPanelWidgetTemp(withInfoPanelWidget);
 
         if (withApi) {
           pluginsImpIns += `, ${IApiPlugin}`;
@@ -286,6 +294,11 @@ export default plugin;
           pluginsIns += `, ${IProfileFieldPlugin}`;
         }
 
+        if (withInfoPanelWidget) {
+          pluginsImpIns += `, ${IInfoPanelWidgetPlugin}, ${IInfoPanelWidgetItem} `;
+          pluginsIns += `, ${IInfoPanelWidgetPlugin}`;
+        }
+
         let nameIns = `${pluginName}`;
         let contentIns = `
   ${status}
@@ -304,6 +317,7 @@ export default plugin;
           ${articleWidgetVars}
           ${profileTabVars}
           ${profileFieldVars}
+          ${infoPanelWidgetVars}
           ${onLoadCallback}
           ${updateStatus}
           ${getStatus}
@@ -322,7 +336,8 @@ export default plugin;
           ${dashboardWidgetMeth}
           ${articleWidgetMeth}
           ${profileTabMeth}
-          ${profileFieldMeth}`;
+          ${profileFieldMeth}
+          ${infoPanelWidgetMeth}`;
 
         template = template
           .replaceAll("pluginsImpIns", pluginsImpIns)
