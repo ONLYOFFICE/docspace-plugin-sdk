@@ -159,7 +159,8 @@ export interface PluginActions {
    * open and switches to the tab.
    *
    * @param tab - The tab to show: one of the portal's own (`"info_details"`,
-   * `"info_members"`, `"info_history"`, `"info_share"`, `"info_metadata"`) or the key of an
+   * `"info_members"`, `"info_history"`, `"info_share"`, and `"info_metadata"`
+   * from version 4.1) or the key of an
    * [info panel item](../interfaces/items/IInfoPanelItem.md) this plugin
    * registered. Always pass it: left out, the portal stores an invalid view,
    * opens the panel on its first tab and the user's remembered tab is lost.

@@ -25,12 +25,12 @@ import type { TInfoPanelTab } from "../utils";
 /**
  * Describes a widget in the info panel: a block under the title of the selected file, folder or room,
  * above the content of the tab. Unlike an [`IInfoPanelItem`](IInfoPanelItem.md), it is not a tab:
- * it stays on every tab of the item, or on the tabs listed in `tabs`, and scrolls with the tab content. Widgets of several plugins go
- * one under another, in the order of the plugin names.
+ * it stays on every tab of the item, or on the tabs listed in `tabs`, and scrolls with the tab
+ * content. Widgets of several plugins go one under another, in the order of the plugin names.
  *
  * The component decides whether there is something to show: when it renders `null`, the panel looks
  * as it does without the plugin. The info panel shows no widgets for several selected items, in the
- * Trash and in private rooms.
+ * Trash, for room templates and AI agents, and in private rooms.
  *
  * Set by a plugin implementing [`IInfoPanelWidgetPlugin`](../plugins/IInfoPanelWidgetPlugin.md).
  *
@@ -50,8 +50,16 @@ import type { TInfoPanelTab } from "../utils";
  *
  *   useEffect(() => {
  *     if (!room) return;
+ *     let stale = false;
  *     setMeeting(null);
- *     getRunningMeeting(room.id).then(setMeeting);
+ *     getRunningMeeting(room.id)
+ *       .then((next) => {
+ *         if (!stale) setMeeting(next);
+ *       })
+ *       .catch(() => {});
+ *     return () => {
+ *       stale = true;
+ *     };
  *   }, [room?.id]);
  *
  *   if (!meeting) return null;
@@ -125,8 +133,9 @@ export interface IInfoPanelWidgetItem {
   /**
    * The info panel tabs on which the widget is displayed: the portal's own (`"info_members"`,
    * `"info_history"`, `"info_details"`, `"info_share"`, `"info_metadata"`) or the key of an
-   * [info panel item](IInfoPanelItem.md) of a plugin, as [`openInfoPanel`](../../react/actions.md#openinfopanel)
-   * takes them. If omitted, the widget is displayed on every tab.
+   * [info panel item](IInfoPanelItem.md) of a plugin, as
+   * [`openInfoPanel`](../../react/actions.md#openinfopanel) takes them. If omitted, the widget is
+   * displayed on every tab.
    */
   tabs?: TInfoPanelTab[];
 

@@ -36,11 +36,12 @@
   redraw them
 - Add the "Profile tab" and "Profile field" scopes to `create-docspace-plugin`
 - Add the `InfoPanelWidget` scope: `IInfoPanelWidgetPlugin` and `IInfoPanelWidgetItem` — React
-  blocks in the info panel under the title of the selected item, on every tab or on those
-  `tabs` lists, `Actions.updateInfoPanelWidgetItems` and `PluginActions.updateInfoPanelWidgetItems`
-  to redraw them
+  blocks in the info panel under the title of the selected item, on every tab or only on the tabs
+  listed in `tabs`, `Actions.updateInfoPanelWidgetItems` and
+  `PluginActions.updateInfoPanelWidgetItems` to redraw them
 - Add the "Info panel widget" scope to `create-docspace-plugin`
-- Add `"info_metadata"` to `TInfoPanelTab` — `openInfoPanel` opens the Metadata tab
+- Add `"info_metadata"` to `TInfoPanelTab` — `openInfoPanel` opens the Metadata tab from
+  version 4.1
 - Add the `workspace-app` sample: a sidebar entry with a Home page card and a widget, shown only
   to the people and groups chosen in its settings
 - Add `createOn` to the `config.json` written by `build-docspace-plugin`: the build time, shown as
