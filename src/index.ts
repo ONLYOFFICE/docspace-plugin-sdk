@@ -32,7 +32,8 @@ import {
   IDashboardWidgetPlugin,
   IArticleWidgetPlugin,
   IProfileTabPlugin,
-  IProfileFieldPlugin
+  IProfileFieldPlugin,
+  IInfoPanelWidgetPlugin
 } from "./interfaces/plugins";
 
 import {
@@ -49,6 +50,7 @@ import {
   IArticleWidgetItem,
   IProfileTabItem,
   IProfileFieldItem,
+  IInfoPanelWidgetItem,
   IFileItem,
   File
 } from "./interfaces/items";
@@ -156,6 +158,7 @@ export {
   IArticleWidgetItem,
   IProfileTabItem,
   IProfileFieldItem,
+  IInfoPanelWidgetItem,
   IFilePlugin,
   IPostMessagePlugin,
   IArticleButtonPlugin,
@@ -164,6 +167,7 @@ export {
   IArticleWidgetPlugin,
   IProfileTabPlugin,
   IProfileFieldPlugin,
+  IInfoPanelWidgetPlugin,
   IContextMenuItem,
   IInfoPanelItem,
   IInfoPanelSubMenu,

@@ -401,6 +401,17 @@ export interface PluginActions {
    * ```
    */
   updateProfileFieldItems(): void;
+
+  /**
+   * Redraw the plugin's widgets in the info panel after adding or changing them.
+   *
+   * @example
+   * ```ts
+   * plugin.updateInfoPanelWidgetItem({ ...widget, filesType: [FilesType.room] });
+   * updateInfoPanelWidgetItems();
+   * ```
+   */
+  updateInfoPanelWidgetItems(): void;
 }
 
 /** The HTTP methods the portal API is reachable with. */

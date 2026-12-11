@@ -35,6 +35,10 @@
   profile card, `Actions.updateProfileFieldItems` and `PluginActions.updateProfileFieldItems` to
   redraw them
 - Add the "Profile tab" and "Profile field" scopes to `create-docspace-plugin`
+- Add the `InfoPanelWidget` scope: `IInfoPanelWidgetPlugin` and `IInfoPanelWidgetItem` — React
+  blocks in the info panel under the title of the selected item, on every tab or on those
+  `tabs` lists, `Actions.updateInfoPanelWidgetItems` and `PluginActions.updateInfoPanelWidgetItems`
+  to redraw them
 - Add `"info_metadata"` to `TInfoPanelTab` — `openInfoPanel` opens the Metadata tab
 - Add the `workspace-app` sample: a sidebar entry with a Home page card and a widget, shown only
   to the people and groups chosen in its settings

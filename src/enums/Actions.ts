@@ -215,6 +215,19 @@ export enum Actions {
   updateProfileFieldItems = "update-profile-field-items",
 
   /**
+   * Calls a function to update the plugin's widgets in the info panel,
+   * so a widget added or changed through "IInfoPanelWidgetPlugin" becomes visible.
+   *
+   * @example
+   * ```typescript
+   * const message: IMessage = {
+   *   actions: [Actions.updateInfoPanelWidgetItems],
+   * }
+   * ```
+   */
+  updateInfoPanelWidgetItems = "update-info-panel-widget-items",
+
+  /**
    * Calls a function to update all the article button items.
    *
    * @example

@@ -20,6 +20,7 @@
  * [`IArticleWidgetItem.component`](../interfaces/items/IArticleWidgetItem.md#component),
  * [`IProfileTabItem.component`](../interfaces/items/IProfileTabItem.md#component),
  * [`IProfileFieldItem.component`](../interfaces/items/IProfileFieldItem.md#component),
+ * [`IInfoPanelWidgetItem.component`](../interfaces/items/IInfoPanelWidgetItem.md#component),
  * [`IModalDialog.dialogBodyComponent`](../interfaces/components/IModalDialog.md#dialogbodycomponent)
  * or [`ISettings.component`](../interfaces/settings/ISettings.md#component).
  * ONLYOFFICE Apps renders it with the plugin runtime in context, and these hooks read
