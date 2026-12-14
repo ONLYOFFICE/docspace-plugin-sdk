@@ -45,22 +45,22 @@ import type { TInfoPanelTab } from "../utils";
  * import { FilesType, IInfoPanelWidgetItem } from "@onlyoffice/docspace-plugin-sdk";
  *
  * function MeetingNow() {
- *   const room = useCurrentFile();
+ *   const roomId = useCurrentFile()?.id;
  *   const [meeting, setMeeting] = useState<{ title: string; url: string } | null>(null);
  *
  *   useEffect(() => {
- *     if (!room) return;
- *     let stale = false;
  *     setMeeting(null);
- *     getRunningMeeting(room.id)
+ *     if (roomId === undefined) return;
+ *     let stale = false;
+ *     getRunningMeeting(roomId)
  *       .then((next) => {
  *         if (!stale) setMeeting(next);
  *       })
- *       .catch(() => {});
+ *       .catch((error) => console.error("The meeting status did not load", error));
  *     return () => {
  *       stale = true;
  *     };
- *   }, [room?.id]);
+ *   }, [roomId]);
  *
  *   if (!meeting) return null;
  *
@@ -72,7 +72,7 @@ import type { TInfoPanelTab } from "../utils";
  *         scale
  *         size={ButtonSize.normal}
  *         label="Join"
- *         onClick={() => window.open(meeting.url)}
+ *         onClick={() => window.open(meeting.url, "_blank", "noopener,noreferrer")}
  *       />
  *     </div>
  *   );
