@@ -36,8 +36,8 @@
   redraw them
 - Add the "Profile tab" and "Profile field" scopes to `create-docspace-plugin`
 - Add the `InfoPanelWidget` scope: `IInfoPanelWidgetPlugin` and `IInfoPanelWidgetItem` — React
-  blocks in the info panel under the title of the selected item, on every tab or only on the tabs
-  listed in `tabs`, `Actions.updateInfoPanelWidgetItems` and
+  blocks in the info panel under the title of the selected item, on each of the portal's own tabs
+  or only on those listed in `tabs`, `Actions.updateInfoPanelWidgetItems` and
   `PluginActions.updateInfoPanelWidgetItems` to redraw them
 - Add the "Info panel widget" scope to `create-docspace-plugin`
 - Add `"info_metadata"` to `TInfoPanelTab` — `openInfoPanel` opens the Metadata tab from
