@@ -40,6 +40,7 @@ import { getDashboardWidgetTemp } from "./helpers/dashboardWidget.js";
 import { getArticleWidgetTemp } from "./helpers/articleWidget.js";
 import { getProfileTabTemp } from "./helpers/profileTab.js";
 import { getProfileFieldTemp } from "./helpers/profileField.js";
+import { getThemeTemp } from "./helpers/theme.js";
 
 const CURR_DIR = process.cwd();
 
@@ -132,6 +133,7 @@ export default plugin;
         const withArticleWidget = scopes.includes("ArticleWidget");
         const withProfileTab = scopes.includes("ProfileTab");
         const withProfileField = scopes.includes("ProfileField");
+        const withTheme = scopes.includes("Theme");
 
         const { apiVars, apiMeth, IApiPlugin } = getApiTemp(withApi);
         const { settingsVars, settingsMeth, ISettingsPlugin, ISettings } =
@@ -210,6 +212,8 @@ export default plugin;
           profileFieldVars,
           profileFieldMeth,
         } = getProfileFieldTemp(withProfileField);
+        const { IThemePlugin, IThemeItem, themeVars, themeMeth } =
+          getThemeTemp(withTheme);
 
         if (withApi) {
           pluginsImpIns += `, ${IApiPlugin}`;
@@ -286,6 +290,11 @@ export default plugin;
           pluginsIns += `, ${IProfileFieldPlugin}`;
         }
 
+        if (withTheme) {
+          pluginsImpIns += `, ${IThemePlugin}, ${IThemeItem} `;
+          pluginsIns += `, ${IThemePlugin}`;
+        }
+
         let nameIns = `${pluginName}`;
         let contentIns = `
   ${status}
@@ -304,6 +313,7 @@ export default plugin;
           ${articleWidgetVars}
           ${profileTabVars}
           ${profileFieldVars}
+          ${themeVars}
           ${onLoadCallback}
           ${updateStatus}
           ${getStatus}
@@ -322,7 +332,8 @@ export default plugin;
           ${dashboardWidgetMeth}
           ${articleWidgetMeth}
           ${profileTabMeth}
-          ${profileFieldMeth}`;
+          ${profileFieldMeth}
+          ${themeMeth}`;
 
         template = template
           .replaceAll("pluginsImpIns", pluginsImpIns)
