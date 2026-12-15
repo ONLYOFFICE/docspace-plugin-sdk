@@ -25,6 +25,9 @@
   to the listed users and the members of the listed groups
 - Add `dashboardCard` (`IDashboardCard`) to `IArticleNavigationItem` — the item is also shown
   as a card in the apps block of the Home page, with the item's label, icon and access
+- Add `Section.DeveloperTools` and `developerToolsCard` to `IArticleNavigationItem` — the item
+  gets a page in the Developer Tools sidebar and a card on its overview; an item without
+  `appears` stays out of Developer Tools
 - Add the `DashboardWidget` scope: `IDashboardWidgetPlugin` and `IDashboardWidgetItem` — React
   widgets on the Home page, `Actions.updateDashboardWidgetItems` and
   `PluginActions.updateDashboardWidgetItems` to redraw them
@@ -45,6 +48,8 @@
 - Add `createOn` to the `config.json` written by `build-docspace-plugin`: the build time, shown as
   the Last modified date of a plugin that comes with the portal; an upload replaces it with the
   upload time
+- Add `withAIChat` to `TFilesSelector` — the root level lists the AI chat section where the
+  portal offers it; without it the section is not listed, as its rooms accept only some file types
 
 ## Changed
 
