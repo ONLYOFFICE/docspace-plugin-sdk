@@ -45,6 +45,7 @@ All plugin types extend from `IPlugin` (base interface). Each plugin type corres
 | `IArticleWidgetPlugin`     | Sidebar widget under the logo (one slot) |
 | `IProfileTabPlugin`        | Tab on the profile page                  |
 | `IProfileFieldPlugin`      | Row in the profile card                  |
+| `IInfoPanelWidgetPlugin`   | Info panel block under the item's title  |
 | `IThemePlugin`             | Interface theme over light or dark       |
 | `ISettingsTabPlugin`       | Tab in a section of the portal settings  |
 

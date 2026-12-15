@@ -40,6 +40,7 @@ import { getDashboardWidgetTemp } from "./helpers/dashboardWidget.js";
 import { getArticleWidgetTemp } from "./helpers/articleWidget.js";
 import { getProfileTabTemp } from "./helpers/profileTab.js";
 import { getProfileFieldTemp } from "./helpers/profileField.js";
+import { getInfoPanelWidgetTemp } from "./helpers/infoPanelWidget.js";
 import { getThemeTemp } from "./helpers/theme.js";
 import { getSettingsTabTemp } from "./helpers/settingsTab.js";
 
@@ -134,6 +135,7 @@ export default plugin;
         const withArticleWidget = scopes.includes("ArticleWidget");
         const withProfileTab = scopes.includes("ProfileTab");
         const withProfileField = scopes.includes("ProfileField");
+        const withInfoPanelWidget = scopes.includes("InfoPanelWidget");
         const withTheme = scopes.includes("Theme");
         const withSettingsTab = scopes.includes("SettingsTab");
 
@@ -214,6 +216,12 @@ export default plugin;
           profileFieldVars,
           profileFieldMeth,
         } = getProfileFieldTemp(withProfileField);
+        const {
+          IInfoPanelWidgetPlugin,
+          IInfoPanelWidgetItem,
+          infoPanelWidgetVars,
+          infoPanelWidgetMeth,
+        } = getInfoPanelWidgetTemp(withInfoPanelWidget);
         const { IThemePlugin, IThemeItem, themeVars, themeMeth } =
           getThemeTemp(withTheme);
         const {
@@ -298,6 +306,11 @@ export default plugin;
           pluginsIns += `, ${IProfileFieldPlugin}`;
         }
 
+        if (withInfoPanelWidget) {
+          pluginsImpIns += `, ${IInfoPanelWidgetPlugin}, ${IInfoPanelWidgetItem} `;
+          pluginsIns += `, ${IInfoPanelWidgetPlugin}`;
+        }
+
         if (withTheme) {
           pluginsImpIns += `, ${IThemePlugin}, ${IThemeItem} `;
           pluginsIns += `, ${IThemePlugin}`;
@@ -326,6 +339,7 @@ export default plugin;
           ${articleWidgetVars}
           ${profileTabVars}
           ${profileFieldVars}
+          ${infoPanelWidgetVars}
           ${themeVars}
           ${settingsTabVars}
           ${onLoadCallback}
@@ -347,6 +361,7 @@ export default plugin;
           ${articleWidgetMeth}
           ${profileTabMeth}
           ${profileFieldMeth}
+          ${infoPanelWidgetMeth}
           ${themeMeth}
           ${settingsTabMeth}`;
 

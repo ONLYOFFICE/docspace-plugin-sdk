@@ -159,7 +159,8 @@ export interface PluginActions {
    * open and switches to the tab.
    *
    * @param tab - The tab to show: one of the portal's own (`"info_details"`,
-   * `"info_members"`, `"info_history"`, `"info_share"`) or the key of an
+   * `"info_members"`, `"info_history"`, `"info_share"`, and `"info_metadata"`
+   * from version 4.1) or the key of an
    * [info panel item](../interfaces/items/IInfoPanelItem.md) this plugin
    * registered. Always pass it: left out, the portal stores an invalid view,
    * opens the panel on its first tab and the user's remembered tab is lost.
@@ -401,6 +402,17 @@ export interface PluginActions {
    * ```
    */
   updateProfileFieldItems(): void;
+
+  /**
+   * Redraw the plugin's widgets in the info panel after adding or changing them.
+   *
+   * @example
+   * ```ts
+   * plugin.updateInfoPanelWidgetItem({ ...widget, filesType: [FilesType.room] });
+   * updateInfoPanelWidgetItems();
+   * ```
+   */
+  updateInfoPanelWidgetItems(): void;
 
   /**
    * Redraw the plugin's tabs in the settings sections after adding or changing them.

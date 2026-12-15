@@ -43,6 +43,13 @@
   profile card, `Actions.updateProfileFieldItems` and `PluginActions.updateProfileFieldItems` to
   redraw them
 - Add the "Profile tab" and "Profile field" scopes to `create-docspace-plugin`
+- Add the `InfoPanelWidget` scope: `IInfoPanelWidgetPlugin` and `IInfoPanelWidgetItem` — React
+  blocks in the info panel under the title of the selected item, on each of the portal's own tabs
+  or only on those listed in `tabs`, `Actions.updateInfoPanelWidgetItems` and
+  `PluginActions.updateInfoPanelWidgetItems` to redraw them
+- Add the "Info panel widget" scope to `create-docspace-plugin`
+- Add `"info_metadata"` to `TInfoPanelTab` — `openInfoPanel` opens the Metadata tab from
+  version 4.1
 - Add the `SettingsTab` scope: `ISettingsTabPlugin` and `ISettingsTabItem` — React tabs in the
   Customization, Security, Backup, Integration and AI sections of the portal settings, picked
   with `SettingsSection`; `Actions.updateSettingsTabItems` and

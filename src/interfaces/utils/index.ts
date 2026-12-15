@@ -51,6 +51,7 @@ export type TInfoPanelTab =
   | "info_history"
   | "info_details"
   | "info_share"
+  | "info_metadata"
   | string;
 
 /**

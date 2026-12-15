@@ -80,6 +80,7 @@ const scopes = [
   { name: "Article widget", value: "ArticleWidget" },
   { name: "Profile tab", value: "ProfileTab" },
   { name: "Profile field", value: "ProfileField" },
+  { name: "Info panel widget", value: "InfoPanelWidget" },
   { name: "Theme", value: "Theme" },
   { name: "Settings tab", value: "SettingsTab" },
 ];
