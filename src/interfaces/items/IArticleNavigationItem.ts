@@ -23,7 +23,8 @@ import { Section } from "../../enums/Section";
 import { IMessage } from "../utils";
 
 /**
- * Shows a navigation item as a card in the apps block of the Home page.
+ * Shows a navigation item as a card: in the apps block of the Home page (`dashboardCard`)
+ * or on the Developer Tools overview (`developerToolsCard`).
  * The card takes the item's label, icon and access and keeps the portal's own look.
  */
 export interface IDashboardCard {
@@ -184,7 +185,8 @@ export interface IArticleNavigationItem {
 
   /**
    * The sections in which this navigation item is displayed.
-   * If omitted, the item is visible in all sections.
+   * If omitted, the item is visible in Files, Accounts and Settings:
+   * Developer Tools shows it only when `Section.DeveloperTools` is listed.
    */
   appears?: Section[];
 
@@ -206,4 +208,11 @@ export interface IArticleNavigationItem {
    * If omitted, the item has no card.
    */
   dashboardCard?: IDashboardCard;
+
+  /**
+   * Shows the item as a card on the Developer Tools overview as well, after the portal's own
+   * tools, to everyone who sees the item there. The card is shown only when `appears` lists
+   * `Section.DeveloperTools`.
+   */
+  developerToolsCard?: IDashboardCard;
 }

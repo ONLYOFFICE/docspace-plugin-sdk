@@ -228,6 +228,19 @@ export enum Actions {
   updateInfoPanelWidgetItems = "update-info-panel-widget-items",
 
   /**
+   * Calls a function to update the plugin's tabs in the settings sections,
+   * so a tab added or changed through "ISettingsTabPlugin" becomes visible.
+   *
+   * @example
+   * ```typescript
+   * const message: IMessage = {
+   *   actions: [Actions.updateSettingsTabItems],
+   * }
+   * ```
+   */
+  updateSettingsTabItems = "update-settings-tab-items",
+
+  /**
    * Calls a function to update all the article button items.
    *
    * @example
