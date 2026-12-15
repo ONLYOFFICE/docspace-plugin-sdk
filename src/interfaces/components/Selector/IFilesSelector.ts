@@ -109,6 +109,11 @@ export type TFilesSelector = TSelectorHeader &
     currentFolderId?: string | number;
     /** If true, displays only rooms at the root level. */
     isRoomsOnly?: boolean;
+    /**
+     * If true, the root level lists the AI chat section, with its Instructions and Knowledge rooms, where the portal
+     * offers it. These rooms accept only some file types, so the section is not listed by default.
+     */
+    withAIChat?: boolean;
     /** If true, opens the root directory by default. */
     openRoot?: boolean;
     /** A descriptive text displayed within the selector. */

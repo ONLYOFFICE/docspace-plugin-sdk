@@ -4,6 +4,11 @@
 
 ## Added
 
+- Add the `Theme` scope: `IThemePlugin` and `IThemeItem` — interface themes drawn over the
+  light or the dark theme of the portal (`ThemeBase`) with a palette of colors by role
+  (`IThemePalette`), picked on the Interface theme tab of the profile and, for a plugin
+  installed for the whole portal, shown as preview tabs in Customization, Appearance
+- Add the "Theme" scope to `create-docspace-plugin`
 - Add `Actions.showHtmlInFrame` with `IMessage.htmlFrameProps` (`IHtmlFrame`), and
   `showHtmlInFrame` in `PluginActions` — show HTML a plugin does not control (a mail body,
   an HTML file) in one of its frames on the portal's html-frame page, where its images,
@@ -20,6 +25,9 @@
   to the listed users and the members of the listed groups
 - Add `dashboardCard` (`IDashboardCard`) to `IArticleNavigationItem` — the item is also shown
   as a card in the apps block of the Home page, with the item's label, icon and access
+- Add `Section.DeveloperTools` and `developerToolsCard` to `IArticleNavigationItem` — the item
+  gets a page in the Developer Tools sidebar and a card on its overview; an item without
+  `appears` stays out of Developer Tools
 - Add the `DashboardWidget` scope: `IDashboardWidgetPlugin` and `IDashboardWidgetItem` — React
   widgets on the Home page, `Actions.updateDashboardWidgetItems` and
   `PluginActions.updateDashboardWidgetItems` to redraw them
@@ -45,6 +53,8 @@
 - Add `createOn` to the `config.json` written by `build-docspace-plugin`: the build time, shown as
   the Last modified date of a plugin that comes with the portal; an upload replaces it with the
   upload time
+- Add `withAIChat` to `TFilesSelector` — the root level lists the AI chat section where the
+  portal offers it; without it the section is not listed, as its rooms accept only some file types
 
 ## Changed
 
