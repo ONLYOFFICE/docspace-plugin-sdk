@@ -81,6 +81,7 @@ const scopes = [
   { name: "Profile tab", value: "ProfileTab" },
   { name: "Profile field", value: "ProfileField" },
   { name: "Theme", value: "Theme" },
+  { name: "Settings tab", value: "SettingsTab" },
 ];
 
 const scopesQuestion = {

@@ -41,6 +41,7 @@ import { getArticleWidgetTemp } from "./helpers/articleWidget.js";
 import { getProfileTabTemp } from "./helpers/profileTab.js";
 import { getProfileFieldTemp } from "./helpers/profileField.js";
 import { getThemeTemp } from "./helpers/theme.js";
+import { getSettingsTabTemp } from "./helpers/settingsTab.js";
 
 const CURR_DIR = process.cwd();
 
@@ -134,6 +135,7 @@ export default plugin;
         const withProfileTab = scopes.includes("ProfileTab");
         const withProfileField = scopes.includes("ProfileField");
         const withTheme = scopes.includes("Theme");
+        const withSettingsTab = scopes.includes("SettingsTab");
 
         const { apiVars, apiMeth, IApiPlugin } = getApiTemp(withApi);
         const { settingsVars, settingsMeth, ISettingsPlugin, ISettings } =
@@ -214,6 +216,12 @@ export default plugin;
         } = getProfileFieldTemp(withProfileField);
         const { IThemePlugin, IThemeItem, themeVars, themeMeth } =
           getThemeTemp(withTheme);
+        const {
+          ISettingsTabPlugin,
+          ISettingsTabItem,
+          settingsTabVars,
+          settingsTabMeth,
+        } = getSettingsTabTemp(withSettingsTab);
 
         if (withApi) {
           pluginsImpIns += `, ${IApiPlugin}`;
@@ -295,6 +303,11 @@ export default plugin;
           pluginsIns += `, ${IThemePlugin}`;
         }
 
+        if (withSettingsTab) {
+          pluginsImpIns += `, ${ISettingsTabPlugin}, ${ISettingsTabItem} `;
+          pluginsIns += `, ${ISettingsTabPlugin}`;
+        }
+
         let nameIns = `${pluginName}`;
         let contentIns = `
   ${status}
@@ -314,6 +327,7 @@ export default plugin;
           ${profileTabVars}
           ${profileFieldVars}
           ${themeVars}
+          ${settingsTabVars}
           ${onLoadCallback}
           ${updateStatus}
           ${getStatus}
@@ -333,7 +347,8 @@ export default plugin;
           ${articleWidgetMeth}
           ${profileTabMeth}
           ${profileFieldMeth}
-          ${themeMeth}`;
+          ${themeMeth}
+          ${settingsTabMeth}`;
 
         template = template
           .replaceAll("pluginsImpIns", pluginsImpIns)

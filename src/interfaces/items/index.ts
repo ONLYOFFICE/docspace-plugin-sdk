@@ -65,6 +65,7 @@ import { IArticleWidgetItem } from "./IArticleWidgetItem";
 import { IProfileTabItem } from "./IProfileTabItem";
 import { IProfileFieldItem } from "./IProfileFieldItem";
 import { IThemeItem, IThemePalette } from "./IThemeItem";
+import { ISettingsTabItem } from "./ISettingsTabItem";
 
 export {
   IContextMenuItem,
@@ -83,5 +84,6 @@ export {
   IProfileTabItem,
   IProfileFieldItem,
   IThemeItem,
-  IThemePalette
+  IThemePalette,
+  ISettingsTabItem
 };

@@ -401,6 +401,17 @@ export interface PluginActions {
    * ```
    */
   updateProfileFieldItems(): void;
+
+  /**
+   * Redraw the plugin's tabs in the settings sections after adding or changing them.
+   *
+   * @example
+   * ```ts
+   * plugin.updateSettingsTabItem({ ...tab, label: "DLP (3 rules)" });
+   * updateSettingsTabItems();
+   * ```
+   */
+  updateSettingsTabItems(): void;
 }
 
 /** The HTTP methods the portal API is reachable with. */
