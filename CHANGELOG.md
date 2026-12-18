@@ -69,6 +69,12 @@
 - `Actions.navigate` and `PluginActions.navigate` close the sidebar on a phone and replace the
   history entry, instead of adding one, for a path that is already open, from version 4.1
 
+## Fixed
+
+- The `build` script of the template and the samples calls `build-docspace-plugin` directly,
+  without `npx`: on Windows, `npx` from npm 11.21.3 runs the yarn shim so that it looks for the
+  SDK in the wrong folder and the build stops with `Cannot find module ...buildPlugin.js`
+
 ## 3.0.0
 
 ## Deprecated

@@ -47,5 +47,5 @@ page still has to check who is asking.
 
 ```bash
 npm install
-npm run build   # vite build && npx build-docspace-plugin → dist/plugin.zip
+npm run build   # vite build && build-docspace-plugin → dist/plugin.zip
 ```
