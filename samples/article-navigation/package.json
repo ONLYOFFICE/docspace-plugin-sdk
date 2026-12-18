@@ -16,8 +16,8 @@
     "ArticleNavigation"
   ],
   "scripts": {
-    "build": "vite build && npx build-docspace-plugin",
-    "format": "npx prettier --write ."
+    "build": "vite build && build-docspace-plugin",
+    "format": "prettier --write ."
   },
   "devDependencies": {
     "@types/react": "^19.0.0",

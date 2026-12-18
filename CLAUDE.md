@@ -166,7 +166,7 @@ my-plugin/
 Build command inside a plugin project:
 
 ```bash
-npm run build   # runs: vite build && npx build-docspace-plugin → dist/plugin.zip
+npm run build   # runs: vite build && build-docspace-plugin → dist/plugin.zip
 ```
 
 `build-docspace-plugin` zips `dist/plugin.js`, `dist/plugin.css` (skipped when empty), `assets/` and a generated `config.json`. It requires `dist/plugin.js` to exist.
@@ -206,7 +206,7 @@ Inside a React component the same actions are methods on `usePluginActions()` in
 Plugin `package.json` build script by SDK generation:
 
 ```json
-"build": "vite build && npx build-docspace-plugin"      // 3.x
+"build": "vite build && build-docspace-plugin"          // 3.x
 "build": "webpack && npx build-docspace-plugin"         // 2.x
 ```
 

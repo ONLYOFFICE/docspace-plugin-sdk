@@ -70,7 +70,7 @@ npm install
 npm run build
 ```
 
-This command bundles the entire project into the *plugin.js* ES module using the *vite* npm package and then packs it with *npx build-docspace-plugin*.
+This command bundles the entire project into the *plugin.js* ES module using the *vite* npm package and then packs it with *build-docspace-plugin*.
 
 The *dist* folder will be created in the root plugin folder and the plugin archive will be placed in it. This archive is the completed plugin that can be uploaded to the ONLYOFFICE Apps portal.
 
@@ -82,7 +82,7 @@ For plugins created with an SDK 2.x template:
 * Change the build script in *package.json*:
 
 ```json
-"build": "vite build && npx build-docspace-plugin"
+"build": "vite build && build-docspace-plugin"
 ```
 
 * Add `"runtime": "module"` to *package.json*, export the plugin instance as the default export and remove the *window.Plugins* registration from *src/index.ts*.
