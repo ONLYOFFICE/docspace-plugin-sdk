@@ -62,6 +62,9 @@
   upload time
 - Add `withAIChat` to `TFilesSelector` — the root level lists the AI chat section where the
   portal offers it; without it the section is not listed, as its rooms accept only some file types
+- Add `items` to `IArticleNavigationItem` — sub-items one level deep under the entry in the
+  sidebar, each with a page of its own, shown only while the item is shown and only in its
+  sections
 
 ## Changed
 
