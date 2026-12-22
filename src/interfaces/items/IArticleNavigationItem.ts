@@ -20,7 +20,7 @@ import type { ComponentType } from "react";
 
 import { Devices, UserRole, UsersType } from "../../enums";
 import { Section } from "../../enums/Section";
-import { IMessage } from "../utils";
+import { IMessage, INotificationPanel } from "../utils";
 
 /**
  * Shows a navigation item as a card: in the apps block of the Home page (`dashboardCard`)
@@ -140,6 +140,43 @@ export interface IDashboardCard {
  *   component: CounterSection
  * };
  * ```
+ *
+ * @example
+ *
+ * Unread counter with the messages in a panel
+ *
+ * ```tsx
+ * const chatItem: IArticleNavigationItem = {
+ *   key: "my-plugin-chat",
+ *   label: "Chat",
+ *   icon: "icon.svg",
+ *   component: ChatSection,
+ *   badge: 2,
+ *   notifications: {
+ *     onLoad: async () => ({
+ *       notifications: [
+ *         {
+ *           id: "1",
+ *           date: "2026-12-21T09:30:00Z",
+ *           title: "Kate Morgan",
+ *           text: "Can you look at the budget today?"
+ *         },
+ *         {
+ *           id: "2",
+ *           date: "2026-12-20T16:05:00Z",
+ *           title: "Support",
+ *           text: "Ticket 4821 was escalated"
+ *         }
+ *       ]
+ *     }),
+ *     onMarkAsRead: () => {
+ *       plugin.updateArticleNavigationItem({ ...chatItem, badge: 0 });
+ *
+ *       return { actions: [Actions.updateArticleNavigationItems] };
+ *     }
+ *   }
+ * };
+ * ```
  */
 
 export interface IArticleNavigationItem {
@@ -155,6 +192,18 @@ export interface IArticleNavigationItem {
    * The text label displayed next to the icon when the sidebar is expanded.
    */
   label: string;
+
+  /**
+   * The counter shown on the item, for example the number of unread messages.
+   * Nothing is shown for `0`, an empty string or no value.
+   */
+  badge?: number | string;
+
+  /**
+   * The messages behind the `badge`: hovering over the badge or clicking it opens a panel with them.
+   * If omitted, the badge is only a counter. There is nothing to open while the badge is not shown.
+   */
+  notifications?: INotificationPanel;
 
   /**
    * The item display icon. The icon image must be uploaded to the "assets" folder.

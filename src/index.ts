@@ -146,7 +146,10 @@ import {
   IMessage,
   TReturnPostMessage,
   TInfoPanelTab,
-  IHtmlFrame
+  IHtmlFrame,
+  INotification,
+  INotificationAttachment,
+  INotificationPanel
 } from "./interfaces/utils/index";
 
 export {
@@ -266,5 +269,8 @@ export {
   FloatingOperationType,
   IFloatingOperation,
   IMediaViewer,
-  IHtmlFrame
+  IHtmlFrame,
+  INotification,
+  INotificationAttachment,
+  INotificationPanel
 };
