@@ -557,7 +557,8 @@ export interface INotificationPanel {
   /**
    * A function that is executed when the "Mark as read" button is clicked. This function can be asynchronous.
    * The number on the badge is the plugin's own: reset it here and return the action that redraws the item,
-   * [`Actions.updateArticleNavigationItems`](../enums/Actions.md#updatearticlenavigationitems).
+   * [`Actions.updateArticleNavigationItems`](../enums/Actions.md#updatearticlenavigationitems) or
+   * [`Actions.updateArticleBadgeItems`](../enums/Actions.md#updatearticlebadgeitems).
    * If omitted, the panel has no button.
    */
   onMarkAsRead?: () => TReturnMessage;

@@ -35,7 +35,8 @@ import {
   IProfileFieldPlugin,
   IInfoPanelWidgetPlugin,
   IThemePlugin,
-  ISettingsTabPlugin
+  ISettingsTabPlugin,
+  IArticleBadgePlugin
 } from "./interfaces/plugins";
 
 import {
@@ -56,6 +57,7 @@ import {
   IThemeItem,
   IThemePalette,
   ISettingsTabItem,
+  IArticleBadgeItem,
   IFileItem,
   File
 } from "./interfaces/items";
@@ -172,6 +174,7 @@ export {
   IThemeItem,
   IThemePalette,
   ISettingsTabItem,
+  IArticleBadgeItem,
   IFilePlugin,
   IPostMessagePlugin,
   IArticleButtonPlugin,
@@ -183,6 +186,7 @@ export {
   IInfoPanelWidgetPlugin,
   IThemePlugin,
   ISettingsTabPlugin,
+  IArticleBadgePlugin,
   IContextMenuItem,
   IInfoPanelItem,
   IInfoPanelSubMenu,
