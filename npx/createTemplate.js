@@ -43,6 +43,7 @@ import { getProfileFieldTemp } from "./helpers/profileField.js";
 import { getInfoPanelWidgetTemp } from "./helpers/infoPanelWidget.js";
 import { getThemeTemp } from "./helpers/theme.js";
 import { getSettingsTabTemp } from "./helpers/settingsTab.js";
+import { getArticleBadgeTemp } from "./helpers/articleBadge.js";
 
 const CURR_DIR = process.cwd();
 
@@ -138,6 +139,7 @@ export default plugin;
         const withInfoPanelWidget = scopes.includes("InfoPanelWidget");
         const withTheme = scopes.includes("Theme");
         const withSettingsTab = scopes.includes("SettingsTab");
+        const withArticleBadge = scopes.includes("ArticleBadge");
 
         const { apiVars, apiMeth, IApiPlugin } = getApiTemp(withApi);
         const { settingsVars, settingsMeth, ISettingsPlugin, ISettings } =
@@ -230,6 +232,12 @@ export default plugin;
           settingsTabVars,
           settingsTabMeth,
         } = getSettingsTabTemp(withSettingsTab);
+        const {
+          IArticleBadgePlugin,
+          IArticleBadgeItem,
+          articleBadgeVars,
+          articleBadgeMeth,
+        } = getArticleBadgeTemp(withArticleBadge);
 
         if (withApi) {
           pluginsImpIns += `, ${IApiPlugin}`;
@@ -321,6 +329,11 @@ export default plugin;
           pluginsIns += `, ${ISettingsTabPlugin}`;
         }
 
+        if (withArticleBadge) {
+          pluginsImpIns += `, ${IArticleBadgePlugin}, ${IArticleBadgeItem} `;
+          pluginsIns += `, ${IArticleBadgePlugin}`;
+        }
+
         let nameIns = `${pluginName}`;
         let contentIns = `
   ${status}
@@ -342,6 +355,7 @@ export default plugin;
           ${infoPanelWidgetVars}
           ${themeVars}
           ${settingsTabVars}
+          ${articleBadgeVars}
           ${onLoadCallback}
           ${updateStatus}
           ${getStatus}
@@ -363,7 +377,8 @@ export default plugin;
           ${profileFieldMeth}
           ${infoPanelWidgetMeth}
           ${themeMeth}
-          ${settingsTabMeth}`;
+          ${settingsTabMeth}
+          ${articleBadgeMeth}`;
 
         template = template
           .replaceAll("pluginsImpIns", pluginsImpIns)
