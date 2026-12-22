@@ -264,4 +264,13 @@ export interface IArticleNavigationItem {
    * `Section.DeveloperTools`.
    */
   developerToolsCard?: IDashboardCard;
+
+  /**
+   * Specifies the sub-items shown under this item in the sidebar, like the sub-sections of the
+   * portal's own sections. Each sub-item opens its own section page, so its `key` must be unique
+   * across all the installed plugins as well. A sub-item is shown only while this item is shown,
+   * and only in the sections of this item: its own `appears` can narrow them, not add to them.
+   * To change a sub-item, update this item with the new `items`. Max level of the menu is 2.
+   */
+  items?: Omit<IArticleNavigationItem, "items">[];
 }
