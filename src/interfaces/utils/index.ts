@@ -424,7 +424,7 @@ export interface IPostMessageCallbackMessage {
  *   }),
  *   onLocationClick: () => ({
  *     actions: [Actions.navigate],
- *     navigatePath: "/rooms/shared/12345"
+ *     navigatePath: "/rooms/shared/12345/filter?folder=12345"
  *   })
  * };
  * ```
