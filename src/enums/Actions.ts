@@ -241,6 +241,19 @@ export enum Actions {
   updateSettingsTabItems = "update-settings-tab-items",
 
   /**
+   * Calls a function to update the plugin's messages on the badges of the sidebar sections,
+   * so an item added or changed through "IArticleBadgePlugin" becomes visible.
+   *
+   * @example
+   * ```typescript
+   * const message: IMessage = {
+   *   actions: [Actions.updateArticleBadgeItems],
+   * }
+   * ```
+   */
+  updateArticleBadgeItems = "update-article-badge-items",
+
+  /**
    * Calls a function to update all the article button items.
    *
    * @example

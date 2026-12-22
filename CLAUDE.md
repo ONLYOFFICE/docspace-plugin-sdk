@@ -48,6 +48,7 @@ All plugin types extend from `IPlugin` (base interface). Each plugin type corres
 | `IInfoPanelWidgetPlugin`   | Info panel block under the item's title  |
 | `IThemePlugin`             | Interface theme over light or dark       |
 | `ISettingsTabPlugin`       | Tab in a section of the portal settings  |
+| `IArticleBadgePlugin`      | Messages on sidebar section badges       |
 
 Each plugin type contains `*Item` interfaces (e.g., `IContextMenuItem`, `IInfoPanelItem`) which accept content in one of two forms:
 

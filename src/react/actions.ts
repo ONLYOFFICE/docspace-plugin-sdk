@@ -424,6 +424,17 @@ export interface PluginActions {
    * ```
    */
   updateSettingsTabItems(): void;
+
+  /**
+   * Redraw the plugin's messages on the badges of the sidebar sections after adding or changing them.
+   *
+   * @example
+   * ```ts
+   * plugin.updateArticleBadgeItem({ ...approvals, count: 3 });
+   * updateArticleBadgeItems();
+   * ```
+   */
+  updateArticleBadgeItems(): void;
 }
 
 /** The HTTP methods the portal API is reachable with. */

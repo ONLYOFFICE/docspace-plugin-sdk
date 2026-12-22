@@ -35,7 +35,8 @@ import {
   IProfileFieldPlugin,
   IInfoPanelWidgetPlugin,
   IThemePlugin,
-  ISettingsTabPlugin
+  ISettingsTabPlugin,
+  IArticleBadgePlugin
 } from "./interfaces/plugins";
 
 import {
@@ -56,6 +57,7 @@ import {
   IThemeItem,
   IThemePalette,
   ISettingsTabItem,
+  IArticleBadgeItem,
   IFileItem,
   File
 } from "./interfaces/items";
@@ -146,7 +148,10 @@ import {
   IMessage,
   TReturnPostMessage,
   TInfoPanelTab,
-  IHtmlFrame
+  IHtmlFrame,
+  INotification,
+  INotificationAttachment,
+  INotificationPanel
 } from "./interfaces/utils/index";
 
 export {
@@ -169,6 +174,7 @@ export {
   IThemeItem,
   IThemePalette,
   ISettingsTabItem,
+  IArticleBadgeItem,
   IFilePlugin,
   IPostMessagePlugin,
   IArticleButtonPlugin,
@@ -180,6 +186,7 @@ export {
   IInfoPanelWidgetPlugin,
   IThemePlugin,
   ISettingsTabPlugin,
+  IArticleBadgePlugin,
   IContextMenuItem,
   IInfoPanelItem,
   IInfoPanelSubMenu,
@@ -266,5 +273,8 @@ export {
   FloatingOperationType,
   IFloatingOperation,
   IMediaViewer,
-  IHtmlFrame
+  IHtmlFrame,
+  INotification,
+  INotificationAttachment,
+  INotificationPanel
 };

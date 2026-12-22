@@ -28,6 +28,14 @@
 - Add `Section.DeveloperTools` and `developerToolsCard` to `IArticleNavigationItem` — the item
   gets a page in the Developer Tools sidebar and a card on its overview; an item without
   `appears` stays out of Developer Tools
+- Add `badge` and `notifications` (`INotificationPanel`, `INotification`,
+  `INotificationAttachment`) to `IArticleNavigationItem` — a counter on the sidebar entry and a
+  panel with the plugin's own messages that opens from it
+- Add the `ArticleBadge` scope: `IArticleBadgePlugin` and `IArticleBadgeItem` — messages on the
+  badges of the portal's own sidebar sections (Files, Rooms, Forms, AI Chat), above the new
+  files in the same panel, `Actions.updateArticleBadgeItems` and
+  `PluginActions.updateArticleBadgeItems` to redraw them
+- Add the "Article badge" scope to `create-docspace-plugin`
 - Add the `DashboardWidget` scope: `IDashboardWidgetPlugin` and `IDashboardWidgetItem` — React
   widgets on the Home page, `Actions.updateDashboardWidgetItems` and
   `PluginActions.updateDashboardWidgetItems` to redraw them

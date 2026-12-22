@@ -408,6 +408,163 @@ export interface IPostMessageCallbackMessage {
 }
 
 /**
+ * A file or another object that a message of the notification panel refers to.
+ *
+ * @example
+ *
+ * File that opens on a page of the plugin and shows the room it is in
+ *
+ * ```typescript
+ * const attachment: INotificationAttachment = {
+ *   title: "Q4 budget.xlsx",
+ *   icon: "sheet.svg",
+ *   onClick: () => ({
+ *     actions: [Actions.navigate],
+ *     navigatePath: "/p/my-plugin-viewer?file=42"
+ *   }),
+ *   onLocationClick: () => ({
+ *     actions: [Actions.navigate],
+ *     navigatePath: "/rooms/shared/12345/filter?folder=12345"
+ *   })
+ * };
+ * ```
+ */
+export interface INotificationAttachment {
+  /** The name of the attachment, shown as plain text. */
+  title: string;
+
+  /**
+   * The attachment display icon. The icon image must be uploaded to the "assets" folder.
+   * Only the image name with the extension must be specified in this field. The required icon size is 24x24 px.
+   */
+  icon?: string;
+
+  /**
+   * A function that is executed when the attachment is clicked. This function can be asynchronous.
+   * The panel closes on the click. If omitted, the attachment cannot be clicked.
+   */
+  onClick?: () => TReturnMessage;
+
+  /**
+   * A function that is executed when the "Open location" icon next to the attachment is clicked.
+   * This function can be asynchronous. The panel closes on the click. If omitted, there is no icon.
+   */
+  onLocationClick?: () => TReturnMessage;
+}
+
+/**
+ * One message in the notification panel. Only `id`, `date` and `title` are required, so the same
+ * type describes a chat message, a mail, a task or a changed document. The title, the text and the
+ * attachment names are shown as plain text.
+ *
+ * @example
+ *
+ * Unread chat with an attached file
+ *
+ * ```typescript
+ * const notification: INotification = {
+ *   id: "chat-42",
+ *   date: "2026-12-21T09:30:00Z",
+ *   title: "Kate Morgan",
+ *   text: "The final numbers are in the attachment",
+ *   avatar: "/storage/userPhotos/kate.png",
+ *   attachments: [{ title: "Q4 budget.xlsx", icon: "sheet.svg" }],
+ *   onClick: () => ({
+ *     actions: [Actions.navigate],
+ *     navigatePath: "/p/my-plugin-chat?chat=42"
+ *   })
+ * };
+ * ```
+ */
+export interface INotification {
+  /** The unique message identifier within the panel. */
+  id: string;
+
+  /**
+   * The time of the message in the ISO 8601 format. The newest messages go first.
+   * The time is not shown next to the message: add it to the `text` if the user needs it.
+   */
+  date: string;
+
+  /** The first line of the message: the sender, the chat or the mail subject. */
+  title: string;
+
+  /** The text under the title. It takes at most two lines, the rest is cut. */
+  text?: string;
+
+  /**
+   * The message display icon. The icon image must be uploaded to the "assets" folder.
+   * Only the image name with the extension must be specified in this field. The required icon size is 24x24 px.
+   * If neither `icon` nor `avatar` is specified, the icon of the item is shown, or the icon of the
+   * plugin when the item has none.
+   */
+  icon?: string;
+
+  /**
+   * The address of the sender's picture. It is shown as a circle instead of the `icon`.
+   * For a sender without a picture, pass an empty string: the initials from the title are shown.
+   */
+  avatar?: string;
+
+  /** The files or other objects the message refers to, listed under the text. */
+  attachments?: INotificationAttachment[];
+
+  /**
+   * A function that is executed when the message is clicked. This function can be asynchronous.
+   * The panel closes on the click.
+   */
+  onClick?: () => TReturnMessage;
+}
+
+/**
+ * The notification panel of an item: the list of messages that opens from the item's badge.
+ * The plugin supplies the messages, the portal draws them in its own look.
+ *
+ * @example
+ *
+ * Unread chats of a messenger
+ *
+ * ```typescript
+ * const notifications: INotificationPanel = {
+ *   onLoad: async () => {
+ *     const chats = await loadUnreadChats();
+ *
+ *     return {
+ *       notifications: chats.map((chat) => ({
+ *         id: chat.id,
+ *         date: chat.updatedAt,
+ *         title: chat.name,
+ *         text: chat.lastMessage
+ *       }))
+ *     };
+ *   },
+ *   onMarkAsRead: async () => {
+ *     await markAllChatsAsRead();
+ *     plugin.updateArticleNavigationItem({ ...chatItem, badge: 0 });
+ *
+ *     return { actions: [Actions.updateArticleNavigationItems] };
+ *   }
+ * };
+ * ```
+ */
+export interface INotificationPanel {
+  /**
+   * A function that returns the messages. It is executed every time the panel opens, so the plugin
+   * keeps no list of its own. If it fails, the user gets an error and the messages are not shown.
+   */
+  onLoad: () => Promise<{ notifications: INotification[] }>;
+
+  /**
+   * A function that is executed when the "Mark as read" button is clicked. This function can be asynchronous.
+   * The number on the badge is the plugin's own: reset it here and return the action that redraws the item,
+   * [`Actions.updateArticleNavigationItems`](../enums/Actions.md#updatearticlenavigationitems) or
+   * [`Actions.updateArticleBadgeItems`](../enums/Actions.md#updatearticlebadgeitems).
+   * If omitted, the panel has no button.
+   */
+  onMarkAsRead?: () => TReturnMessage;
+}
+
+/**
  * Describes a return message of a postMessage event handler.
  */
 export type TReturnPostMessage =

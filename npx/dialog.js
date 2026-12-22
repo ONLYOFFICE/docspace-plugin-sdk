@@ -83,6 +83,7 @@ const scopes = [
   { name: "Info panel widget", value: "InfoPanelWidget" },
   { name: "Theme", value: "Theme" },
   { name: "Settings tab", value: "SettingsTab" },
+  { name: "Article badge", value: "ArticleBadge" },
 ];
 
 const scopesQuestion = {

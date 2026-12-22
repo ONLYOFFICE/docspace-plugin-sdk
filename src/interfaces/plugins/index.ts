@@ -83,6 +83,7 @@ import { IProfileFieldPlugin } from "./IProfileFieldPlugin";
 import { IInfoPanelWidgetPlugin } from "./IInfoPanelWidgetPlugin";
 import { IThemePlugin } from "./IThemePlugin";
 import { ISettingsTabPlugin } from "./ISettingsTabPlugin";
+import { IArticleBadgePlugin } from "./IArticleBadgePlugin";
 
 export {
   IPlugin,
@@ -104,4 +105,5 @@ export {
   IInfoPanelWidgetPlugin,
   IThemePlugin,
   ISettingsTabPlugin,
+  IArticleBadgePlugin,
 };
