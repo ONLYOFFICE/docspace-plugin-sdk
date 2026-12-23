@@ -68,23 +68,20 @@ export interface IItemBadge {
  * ```typescript
  * const showMeetings = async (): Promise<IMessage> => {
  *   const meetings = await loadRunningMeetings();
+ *   const rooms: Record<string, IItemBadge> = {};
  *
- *   plugin.updateItemBadgeItem({
- *     key: "my-plugin-meetings",
- *     rooms: Object.fromEntries(
- *       meetings.map(({ roomId, people, url }) => [
- *         roomId,
- *         {
- *           icon: "camera.svg",
- *           label: people,
- *           tooltip: `Meeting is running, ${people} in it`,
- *           onClick: () => {
- *             window.open(url, "_blank", "noopener");
- *           }
- *         }
- *       ])
- *     )
+ *   meetings.forEach(({ roomId, people, url }) => {
+ *     rooms[roomId] = {
+ *       icon: "camera.svg",
+ *       label: people,
+ *       tooltip: `Meeting is running, ${people} in it`,
+ *       onClick: () => {
+ *         window.open(url, "_blank", "noopener");
+ *       }
+ *     };
  *   });
+ *
+ *   plugin.updateItemBadgeItem({ key: "my-plugin-meetings", rooms });
  *
  *   return { actions: [Actions.updateItemBadgeItems] };
  * };

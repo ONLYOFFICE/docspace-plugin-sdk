@@ -441,7 +441,7 @@ export interface PluginActions {
    *
    * @example
    * ```ts
-   * plugin.updateItemBadgeItem({ ...meetings, rooms: await loadRunningMeetings() });
+   * plugin.updateItemBadgeItem({ ...meetings, rooms: await loadMeetingBadges() });
    * updateItemBadgeItems();
    * ```
    */
