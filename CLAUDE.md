@@ -184,6 +184,10 @@ npm run build   # runs: vite build && build-docspace-plugin → dist/plugin.zip
 { actions: [Actions.showModal], modalDialogProps: { /* IModalDialog */ } }
 { actions: [Actions.closeModal] }
 
+// Notification card: a question in the corner of any page (portal 4.1+)
+{ actions: [Actions.showNotificationCard], notificationCardProps: { id: "call-42", title: "...", buttons: [/* at most two */] } }
+{ actions: [Actions.closeNotificationCard], notificationCardId: "call-42" }
+
 // Selector (files, people, rooms)
 { actions: [Actions.showSelector], selectorProps: { type: SelectorType.Files, /* ... */ } }
 

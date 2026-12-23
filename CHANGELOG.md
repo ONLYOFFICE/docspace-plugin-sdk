@@ -73,6 +73,10 @@
 - Add `items` to `IArticleNavigationItem` — sub-items one level deep under the entry in the
   sidebar, each with a page of its own, shown only while the item is shown and only in its
   sections
+- Add `Actions.showNotificationCard` with `IMessage.notificationCardProps` (`INotificationCard`,
+  `INotificationCardButton`), `Actions.closeNotificationCard` with `IMessage.notificationCardId`,
+  and `showNotificationCard` and `closeNotificationCard` in `PluginActions` — a card in the corner
+  of any page that asks the user for an answer: an incoming call, a request for approval
 
 ## Changed
 

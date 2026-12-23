@@ -14,6 +14,7 @@ import type {
 import type { TSelector } from "../interfaces/components/Selector";
 import type { IMediaViewer } from "../interfaces/components/IMediaViewer";
 import type { IFloatingOperationsButton } from "../interfaces/components/IFloatingOperationsButton";
+import type { INotificationCard } from "../interfaces/components/INotificationCard";
 import type { ICreateDialog } from "../interfaces/components/ICreateDialog";
 import type { IHtmlFrame, TInfoPanelTab } from "../interfaces/utils";
 
@@ -24,6 +25,7 @@ export type {
   TSelector,
   IMediaViewer,
   IFloatingOperationsButton,
+  INotificationCard,
   ICreateDialog,
   TInfoPanelTab,
 };
@@ -264,6 +266,38 @@ export interface PluginActions {
    * ```
    */
   removeFloatingOperationsButton(id: string): void;
+
+  /**
+   * Show a card that asks the user for an answer, in the top right corner over any page.
+   * A plugin has one card at a time: the same `id` updates it, another `id` replaces it.
+   *
+   * @example
+   * ```ts
+   * showNotificationCard({
+   *   id: call.id,
+   *   avatar: call.callerAvatar,
+   *   title: `${call.callerName} is calling`,
+   *   buttons: [
+   *     { label: "Accept", primary: true, onClick: () => acceptCall(call.id) },
+   *     { label: "Decline", onClick: () => declineCall(call.id) },
+   *   ],
+   * });
+   * ```
+   */
+  showNotificationCard(props: INotificationCard): void;
+
+  /**
+   * Close the plugin's card, for example when the question is answered in another tab.
+   * The card's `onClose` is not called.
+   *
+   * @param id - The `id` the card was shown with.
+   *
+   * @example
+   * ```ts
+   * closeNotificationCard(call.id);
+   * ```
+   */
+  closeNotificationCard(id: string): void;
 
   /**
    * Redraw the plugin's context menu items.

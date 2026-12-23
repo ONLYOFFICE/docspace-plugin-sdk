@@ -34,6 +34,7 @@ import {
   IInput,
   ILabel,
   IModalDialog,
+  INotificationCard,
   ISkeleton,
   IText,
   ITextArea,
@@ -221,6 +222,18 @@ export interface IMessage {
   floatingOperationsButtonPropsId?: string;
 
   /**
+   * Defines the notification card that asks the user for an answer.
+   * This parameter is used only with Actions.showNotificationCard.
+   */
+  notificationCardProps?: INotificationCard;
+
+  /**
+   * Specifies the ID of the notification card to close.
+   * This parameter is used only with Actions.closeNotificationCard.
+   */
+  notificationCardId?: string;
+
+  /**
    * Defines the properties that are used to send a message to a frame.
    * If the frame ID is not specified or the frame with such an ID does not exist, then nothing changes.
    * This parameter is used only with Actions.sendPostMessage.
@@ -333,7 +346,8 @@ export interface IPostMessageCallbackMessage {
    * updateProfileMenuItems, updateFileItems, updateEventListenerItems,
    * showToast, showCreateDialogModal, showModal, closeModal, showSelector,
    * showMediaViewer, closeMediaViewer, addFloatingOperationsButton,
-   * removeFloatingOperationsButton, navigate, openInfoPanel.
+   * removeFloatingOperationsButton, showNotificationCard, closeNotificationCard,
+   * navigate, openInfoPanel.
    */
   actions?: (
     | Actions.updateContextMenuItems
@@ -353,6 +367,8 @@ export interface IPostMessageCallbackMessage {
     | Actions.closeModal
     | Actions.closeMediaViewer
     | Actions.removeFloatingOperationsButton
+    | Actions.showNotificationCard
+    | Actions.closeNotificationCard
   )[];
 
   /**
@@ -391,6 +407,18 @@ export interface IPostMessageCallbackMessage {
    * The ID should match the `id` property of the IFloatingOperationsButton that was previously added.
    */
   floatingOperationsButtonPropsId?: IFloatingOperationsButton["id"];
+
+  /**
+   * Defines the notification card that asks the user for an answer.
+   * This parameter is used only with Actions.showNotificationCard.
+   */
+  notificationCardProps?: INotificationCard;
+
+  /**
+   * Specifies the ID of the notification card to close.
+   * This parameter is used only with Actions.closeNotificationCard.
+   */
+  notificationCardId?: INotificationCard["id"];
 
   /**
    * Defines the path to navigate to.

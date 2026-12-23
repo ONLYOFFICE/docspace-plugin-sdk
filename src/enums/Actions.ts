@@ -521,6 +521,42 @@ export enum Actions {
   removeFloatingOperationsButton = "remove-floating-operations-button",
 
   /**
+   * Calls a function to show a notification card: a question to the user in the top right corner.
+   * The card is passed in the [`notificationCardProps`](../interfaces/components/INotificationCard.md) parameter.
+   * A plugin has one card at a time: the same `id` updates it, another `id` replaces it.
+   * Available from version 4.1.
+   *
+   * @example
+   * ```typescript
+   * const message: IMessage = {
+   *   actions: [Actions.showNotificationCard],
+   *   notificationCardProps: {
+   *     id: "call-42",
+   *     title: "Alice Sherman is calling",
+   *     buttons: [{ label: "Accept", primary: true, onClick: acceptCall }],
+   *   },
+   * }
+   * ```
+   */
+  showNotificationCard = "show-notification-card",
+
+  /**
+   * Calls a function to close the notification card of the plugin. The `onClose` function of the card is not called.
+   * It does not work if the [`notificationCardId`](../interfaces/utils.md#imessage) parameter is not passed to
+   * the message or a card with another `id` is on the screen.
+   * Available from version 4.1.
+   *
+   * @example
+   * ```typescript
+   * const message: IMessage = {
+   *   actions: [Actions.closeNotificationCard],
+   *   notificationCardId: "call-42",
+   * }
+   * ```
+   */
+  closeNotificationCard = "close-notification-card",
+
+  /**
    * Calls a function to navigate to the specified path.
    * The portal starts the navigation and goes straight on to the actions listed
    * after it, without waiting for the new page. From version 4.1, a path that is already open replaces
