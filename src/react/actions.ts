@@ -435,6 +435,17 @@ export interface PluginActions {
    * ```
    */
   updateArticleBadgeItems(): void;
+
+  /**
+   * Redraw the plugin's badges on the rooms in the list after adding or changing them.
+   *
+   * @example
+   * ```ts
+   * plugin.updateItemBadgeItem({ ...meetings, rooms: await loadRunningMeetings() });
+   * updateItemBadgeItems();
+   * ```
+   */
+  updateItemBadgeItems(): void;
 }
 
 /** The HTTP methods the portal API is reachable with. */
