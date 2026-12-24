@@ -26,8 +26,8 @@ export type TFilesSelectorEntry = {
   /** The name. The name of a file includes its extension, which defines the file icon. */
   label: string;
   /**
-   * Whether it is a file or a folder. If omitted, it is a folder. A file is always grayed out and only shows what
-   * the folder already contains.
+   * Whether it is a file or a folder. If omitted, it is a folder. In the copy window a file is always grayed out and
+   * only shows what the folder already contains; in the selector the plugin opens itself it can be selected.
    */
   itemType?: "file" | "folder";
   /** If true, it is grayed out: the folder cannot be opened, the file cannot be selected. */
@@ -50,7 +50,7 @@ export type TFilesSelectorRequest = {
 export type TFilesSelectorPage = {
   /**
    * The folders and files, in the order they are shown. With an empty array the folder is shown as having
-   * neither, so return its files even though they cannot be selected.
+   * neither, so return its files even where they cannot be selected.
    */
   items: TFilesSelectorEntry[];
   /**
@@ -58,7 +58,7 @@ export type TFilesSelectorPage = {
    * with no `items` ends the list.
    */
   hasNextPage?: boolean;
-  /** If true, the open folder itself cannot be chosen: the button is disabled. */
+  /** If true, the open folder itself cannot be chosen: the button is disabled until a file is selected in it. */
   isSubmitDisabled?: boolean;
   /** If true, the **New folder** row is not shown in the open folder. It is only needed with `onCreateFolder`. */
   isCreateFolderDisabled?: boolean;
@@ -93,7 +93,8 @@ export type TFilesSelectorCopy = {
  * returns the folders and files of its service and copies the files itself.
  *
  * The section is not shown when files are moved or copied from an encrypted room, and in the selector a plugin
- * opens with [`Actions.showSelector`](../../enums/Actions.md#showselector).
+ * opens with [`Actions.showSelector`](../../enums/Actions.md#showselector): such a selector takes its sections in
+ * [`sections`](../components/Selector.md#tfilesselector).
  *
  * Set by a plugin implementing [`IFilesSelectorPlugin`](../plugins/IFilesSelectorPlugin.md). After changing an item
  * through `updateFilesSelectorItem`, return an [`IMessage`](../utils.md#imessage) with
