@@ -35,6 +35,8 @@
   badges of the portal's own sidebar sections (Files, Rooms, Forms, AI Chat), above the new
   files in the same panel, `Actions.updateArticleBadgeItems` and
   `PluginActions.updateArticleBadgeItems` to redraw them
+- Add `rooms` to `IArticleBadgeItem` and `roomId` to `INotification` — a number on the rows of the
+  rooms in the list, and the messages of that room in the panel that opens from it
 - Add the "Article badge" scope to `create-docspace-plugin`
 - Add the `DashboardWidget` scope: `IDashboardWidgetPlugin` and `IDashboardWidgetItem` — React
   widgets on the Home page, `Actions.updateDashboardWidgetItems` and
