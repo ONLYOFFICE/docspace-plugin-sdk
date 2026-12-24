@@ -36,7 +36,8 @@ import {
   IInfoPanelWidgetPlugin,
   IThemePlugin,
   ISettingsTabPlugin,
-  IArticleBadgePlugin
+  IArticleBadgePlugin,
+  IFilesSelectorPlugin
 } from "./interfaces/plugins";
 
 import {
@@ -58,6 +59,12 @@ import {
   IThemePalette,
   ISettingsTabItem,
   IArticleBadgeItem,
+  IFilesSelectorItem,
+  TFilesSelectorEntry,
+  TFilesSelectorRequest,
+  TFilesSelectorPage,
+  TFilesSelectorNewFolder,
+  TFilesSelectorCopy,
   IFileItem,
   File
 } from "./interfaces/items";
@@ -175,6 +182,12 @@ export {
   IThemePalette,
   ISettingsTabItem,
   IArticleBadgeItem,
+  IFilesSelectorItem,
+  TFilesSelectorEntry,
+  TFilesSelectorRequest,
+  TFilesSelectorPage,
+  TFilesSelectorNewFolder,
+  TFilesSelectorCopy,
   IFilePlugin,
   IPostMessagePlugin,
   IArticleButtonPlugin,
@@ -187,6 +200,7 @@ export {
   IThemePlugin,
   ISettingsTabPlugin,
   IArticleBadgePlugin,
+  IFilesSelectorPlugin,
   IContextMenuItem,
   IInfoPanelItem,
   IInfoPanelSubMenu,
