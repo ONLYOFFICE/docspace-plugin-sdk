@@ -44,6 +44,7 @@ import { getInfoPanelWidgetTemp } from "./helpers/infoPanelWidget.js";
 import { getThemeTemp } from "./helpers/theme.js";
 import { getSettingsTabTemp } from "./helpers/settingsTab.js";
 import { getArticleBadgeTemp } from "./helpers/articleBadge.js";
+import { getFilesSelectorTemp } from "./helpers/filesSelector.js";
 
 const CURR_DIR = process.cwd();
 
@@ -140,6 +141,7 @@ export default plugin;
         const withTheme = scopes.includes("Theme");
         const withSettingsTab = scopes.includes("SettingsTab");
         const withArticleBadge = scopes.includes("ArticleBadge");
+        const withFilesSelector = scopes.includes("FilesSelector");
 
         const { apiVars, apiMeth, IApiPlugin } = getApiTemp(withApi);
         const { settingsVars, settingsMeth, ISettingsPlugin, ISettings } =
@@ -238,6 +240,12 @@ export default plugin;
           articleBadgeVars,
           articleBadgeMeth,
         } = getArticleBadgeTemp(withArticleBadge);
+        const {
+          IFilesSelectorPlugin,
+          IFilesSelectorItem,
+          filesSelectorVars,
+          filesSelectorMeth,
+        } = getFilesSelectorTemp(withFilesSelector);
 
         if (withApi) {
           pluginsImpIns += `, ${IApiPlugin}`;
@@ -334,6 +342,11 @@ export default plugin;
           pluginsIns += `, ${IArticleBadgePlugin}`;
         }
 
+        if (withFilesSelector) {
+          pluginsImpIns += `, ${IFilesSelectorPlugin}, ${IFilesSelectorItem} `;
+          pluginsIns += `, ${IFilesSelectorPlugin}`;
+        }
+
         let nameIns = `${pluginName}`;
         let contentIns = `
   ${status}
@@ -356,6 +369,7 @@ export default plugin;
           ${themeVars}
           ${settingsTabVars}
           ${articleBadgeVars}
+          ${filesSelectorVars}
           ${onLoadCallback}
           ${updateStatus}
           ${getStatus}
@@ -378,7 +392,8 @@ export default plugin;
           ${infoPanelWidgetMeth}
           ${themeMeth}
           ${settingsTabMeth}
-          ${articleBadgeMeth}`;
+          ${articleBadgeMeth}
+          ${filesSelectorMeth}`;
 
         template = template
           .replaceAll("pluginsImpIns", pluginsImpIns)
