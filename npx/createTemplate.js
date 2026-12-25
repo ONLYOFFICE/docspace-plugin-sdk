@@ -44,6 +44,7 @@ import { getInfoPanelWidgetTemp } from "./helpers/infoPanelWidget.js";
 import { getThemeTemp } from "./helpers/theme.js";
 import { getSettingsTabTemp } from "./helpers/settingsTab.js";
 import { getArticleBadgeTemp } from "./helpers/articleBadge.js";
+import { getItemBadgeTemp } from "./helpers/itemBadge.js";
 
 const CURR_DIR = process.cwd();
 
@@ -140,6 +141,7 @@ export default plugin;
         const withTheme = scopes.includes("Theme");
         const withSettingsTab = scopes.includes("SettingsTab");
         const withArticleBadge = scopes.includes("ArticleBadge");
+        const withItemBadge = scopes.includes("ItemBadge");
 
         const { apiVars, apiMeth, IApiPlugin } = getApiTemp(withApi);
         const { settingsVars, settingsMeth, ISettingsPlugin, ISettings } =
@@ -238,6 +240,12 @@ export default plugin;
           articleBadgeVars,
           articleBadgeMeth,
         } = getArticleBadgeTemp(withArticleBadge);
+        const {
+          IItemBadgePlugin,
+          IItemBadgeItem,
+          itemBadgeVars,
+          itemBadgeMeth,
+        } = getItemBadgeTemp(withItemBadge);
 
         if (withApi) {
           pluginsImpIns += `, ${IApiPlugin}`;
@@ -334,6 +342,11 @@ export default plugin;
           pluginsIns += `, ${IArticleBadgePlugin}`;
         }
 
+        if (withItemBadge) {
+          pluginsImpIns += `, ${IItemBadgePlugin}, ${IItemBadgeItem} `;
+          pluginsIns += `, ${IItemBadgePlugin}`;
+        }
+
         let nameIns = `${pluginName}`;
         let contentIns = `
   ${status}
@@ -356,6 +369,7 @@ export default plugin;
           ${themeVars}
           ${settingsTabVars}
           ${articleBadgeVars}
+          ${itemBadgeVars}
           ${onLoadCallback}
           ${updateStatus}
           ${getStatus}
@@ -378,7 +392,8 @@ export default plugin;
           ${infoPanelWidgetMeth}
           ${themeMeth}
           ${settingsTabMeth}
-          ${articleBadgeMeth}`;
+          ${articleBadgeMeth}
+          ${itemBadgeMeth}`;
 
         template = template
           .replaceAll("pluginsImpIns", pluginsImpIns)
