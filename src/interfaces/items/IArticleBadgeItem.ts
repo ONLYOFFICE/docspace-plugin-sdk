@@ -90,6 +90,16 @@ export interface IArticleBadgeItem {
   count: number;
 
   /**
+   * The numbers on the rows of the rooms in the list, by room ID: a room's number is added to the number of its
+   * new files. The panel that opens from the row shows the messages whose
+   * [`roomId`](../utils.md#roomid) is that room, without `onMarkAsRead`: it answers for all the messages at once.
+   *
+   * It does not depend on `count` and may count something else, for example unread messages of the room's chat
+   * while `count` is the number of rooms that have them. Private rooms take no numbers.
+   */
+  rooms?: Record<string, number>;
+
+  /**
    * The messages behind the `count`. The "Mark as read" button is shared with the new files of the
    * section: one click marks the files as read and calls `onMarkAsRead`.
    */
