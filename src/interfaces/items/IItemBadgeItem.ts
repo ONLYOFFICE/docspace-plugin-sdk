@@ -54,8 +54,9 @@ export interface IItemBadge {
  * badges of the room. When several badges are meant for one room, the first one is shown and the
  * rest open from a "+N" button next to it, in the order of the plugin names.
  *
- * The badges are for a state. To show the number of unread messages of a section, use
- * [`IArticleBadgeItem`](IArticleBadgeItem.md).
+ * The badges are for a state. To show the number of unread messages, use
+ * [`IArticleBadgeItem`](IArticleBadgeItem.md): `count` for a section and
+ * [`rooms`](IArticleBadgeItem.md#rooms) for the rooms in the list.
  *
  * Set by a plugin implementing [`IItemBadgePlugin`](../plugins/IItemBadgePlugin.md). After changing an item
  * through `updateItemBadgeItem`, return an [`IMessage`](../utils.md#imessage) with
