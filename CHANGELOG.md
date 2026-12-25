@@ -47,7 +47,7 @@
   files of an outside service and an optional **New folder** row,
   `Actions.updateFilesSelectorItems` and `PluginActions.updateFilesSelectorItems` to update them
 - Add `sections` to `TFilesSelector`: the plugin's own sections in the file selector it opens with
-  `Actions.showSelector`, where the user can choose a folder or a file of an outside service
+  `Actions.showSelector`, where the user can choose a folder or files of an outside service
 - Add the "Files selector" scope to `create-docspace-plugin`
 - Add the `DashboardWidget` scope: `IDashboardWidgetPlugin` and `IDashboardWidgetItem` — React
   widgets on the Home page, `Actions.updateDashboardWidgetItems` and

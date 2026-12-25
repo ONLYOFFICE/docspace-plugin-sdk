@@ -107,7 +107,10 @@ export type TFilesSelector = TSelectorHeader &
   TSelectorSearchCreate &
   TSelectorCancelButton &
   Pick<TSelectorSubmitButton, "submitButtonLabel"> & {
-    /** If true, allows multiple items to be selected. */
+    /**
+     * If true, allows multiple items to be selected. The files selected in one of the plugin's own `sections` come
+     * together to `onSubmit` of that section.
+     */
     isMultiSelect?: boolean;
     /** If true, displays breadcrumb navigation. */
     withBreadCrumbs?: boolean;
@@ -163,8 +166,11 @@ export type TFilesSelectorSectionSubmit = {
   folderId?: string | number;
   /** The name of the open folder, or the `label` of the section for its top level. */
   folderTitle: string;
-  /** The selected file. It is `undefined` when the user chose the open folder. */
-  file?: Pick<TFilesSelectorEntry, "id" | "label">;
+  /**
+   * The selected files of the section. With `isMultiSelect` there can be several, from other folders of the section
+   * too. It is empty when the user chose the open folder.
+   */
+  files: Pick<TFilesSelectorEntry, "id" | "label">[];
   /** The name of the file entered in the footer input. */
   fileName: string;
   /** The checked state of the footer checkbox. */
@@ -205,7 +211,7 @@ export type TFilesSelectorSectionSubmit = {
  *           isSubmitDisabled: true
  *         };
  *       },
- *       onSubmit: ({ file }) => attachCrmFile(file)
+ *       onSubmit: ({ files }) => attachCrmFiles(files)
  *     }
  *   ]
  * };
@@ -237,7 +243,7 @@ export type TFilesSelectorSection = {
    */
   onCreateFolder?: (params: TFilesSelectorNewFolder) => Promise<TFilesSelectorEntry>;
   /**
-   * Called instead of `onSubmit` of the selector when the user confirms a folder or a file of the section. The button
+   * Called instead of `onSubmit` of the selector when the user confirms a folder or files of the section. The button
    * shows a loader until the callback finishes. Return [`Actions.closeSelector`](../../enums/Actions.md#closeselector)
    * to close the selector. If it throws an error, the error message is shown and the selector stays open.
    */

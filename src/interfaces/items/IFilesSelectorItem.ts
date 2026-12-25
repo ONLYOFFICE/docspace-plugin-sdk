@@ -58,7 +58,7 @@ export type TFilesSelectorPage = {
    * with no `items` ends the list.
    */
   hasNextPage?: boolean;
-  /** If true, the open folder itself cannot be chosen: the button is disabled until a file is selected in it. */
+  /** If true, the open folder itself cannot be chosen: the button is disabled until a file is selected. */
   isSubmitDisabled?: boolean;
   /** If true, the **New folder** row is not shown in the open folder. It is only needed with `onCreateFolder`. */
   isCreateFolderDisabled?: boolean;
