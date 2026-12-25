@@ -254,6 +254,19 @@ export enum Actions {
   updateArticleBadgeItems = "update-article-badge-items",
 
   /**
+   * Calls a function to update the plugin's badges on the rooms in the list,
+   * so an item added or changed through "IItemBadgePlugin" becomes visible.
+   *
+   * @example
+   * ```typescript
+   * const message: IMessage = {
+   *   actions: [Actions.updateItemBadgeItems],
+   * }
+   * ```
+   */
+  updateItemBadgeItems = "update-item-badge-items",
+
+  /**
    * Calls a function to update the plugin's sections in the window where the user picks a folder to copy
    * files to, so an item added or changed through "IFilesSelectorPlugin" is shown the next time it is opened.
    *

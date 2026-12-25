@@ -68,6 +68,7 @@ import { IInfoPanelWidgetItem } from "./IInfoPanelWidgetItem";
 import { IThemeItem, IThemePalette } from "./IThemeItem";
 import { ISettingsTabItem } from "./ISettingsTabItem";
 import { IArticleBadgeItem } from "./IArticleBadgeItem";
+import { IItemBadge, IItemBadgeItem } from "./IItemBadgeItem";
 import {
   IFilesSelectorItem,
   TFilesSelectorEntry,
@@ -98,6 +99,8 @@ export {
   IThemePalette,
   ISettingsTabItem,
   IArticleBadgeItem,
+  IItemBadge,
+  IItemBadgeItem,
   IFilesSelectorItem,
   TFilesSelectorEntry,
   TFilesSelectorRequest,

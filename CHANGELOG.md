@@ -35,7 +35,13 @@
   badges of the portal's own sidebar sections (Files, Rooms, Forms, AI Chat), above the new
   files in the same panel, `Actions.updateArticleBadgeItems` and
   `PluginActions.updateArticleBadgeItems` to redraw them
+- Add `rooms` to `IArticleBadgeItem` and `roomId` to `INotification` — a number on the rows of the
+  rooms in the list, and the messages of that room in the panel that opens from it
 - Add the "Article badge" scope to `create-docspace-plugin`
+- Add the `ItemBadge` scope: `IItemBadgePlugin`, `IItemBadgeItem` and `IItemBadge` — badges with a
+  state on the rooms in the list, beside the portal's own ones, `Actions.updateItemBadgeItems` and
+  `PluginActions.updateItemBadgeItems` to redraw them
+- Add the "Item badge" scope to `create-docspace-plugin`
 - Add the `FilesSelector` scope: `IFilesSelectorPlugin` and `IFilesSelectorItem` — sections of
   the plugin in the window where the user picks a folder to copy files to, with the folders and
   files of an outside service and an optional **New folder** row,

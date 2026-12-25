@@ -437,6 +437,17 @@ export interface PluginActions {
   updateArticleBadgeItems(): void;
 
   /**
+   * Redraw the plugin's badges on the rooms in the list after adding or changing them.
+   *
+   * @example
+   * ```ts
+   * plugin.updateItemBadgeItem({ ...meetings, rooms: await loadMeetingBadges() });
+   * updateItemBadgeItems();
+   * ```
+   */
+  updateItemBadgeItems(): void;
+
+  /**
    * Update the plugin's sections in the window where the user picks a folder to copy files to,
    * after adding or changing them.
    *

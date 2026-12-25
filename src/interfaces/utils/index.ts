@@ -481,6 +481,12 @@ export interface INotification {
   id: string;
 
   /**
+   * The ID of the room the message belongs to: the panel that opens from the row of that room shows it as well.
+   * It works with [`rooms`](items/IArticleBadgeItem.md#rooms) of an article badge item.
+   */
+  roomId?: string | number;
+
+  /**
    * The time of the message in the ISO 8601 format. The newest messages go first.
    * The time is not shown next to the message: add it to the `text` if the user needs it.
    */
