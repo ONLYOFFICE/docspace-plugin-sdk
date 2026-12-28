@@ -84,6 +84,7 @@ import {
   FloatingOperationType,
   IFloatingOperation
 } from "./IFloatingOperationsButton";
+import { INotificationCard, INotificationCardButton } from "./INotificationCard";
 import { IMediaViewer } from "./IMediaViewer";
 
 export {
@@ -153,5 +154,7 @@ export {
   IFloatingOperationsButton,
   FloatingOperationType,
   IFloatingOperation,
+  INotificationCard,
+  INotificationCardButton,
   IMediaViewer
 };
