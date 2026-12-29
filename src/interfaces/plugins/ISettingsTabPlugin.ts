@@ -23,6 +23,48 @@ import { ISettingsTabItem } from "../items/ISettingsTabItem";
  * After changing a tab through `updateSettingsTabItem`, return an
  * [`IMessage`](../utils.md#imessage) with
  * [`Actions.updateSettingsTabItems`](../../enums/Actions.md#updatesettingstabitems) to redraw the section.
+ *
+ * Available from version 4.1. Earlier versions ignore the scope.
+ *
+ * @example
+ *
+ * The plugin class implements `ISettingsTabPlugin` and registers a "DLP" tab of the Security section
+ * in the constructor. ONLYOFFICE Apps calls `getSettingsTabItems` to add the tab to the section.
+ * The component of the tab is shown in the [`ISettingsTabItem`](../items/ISettingsTabItem.md) example.
+ *
+ * ```typescript
+ * import {
+ *   type ISettingsTabItem,
+ *   type ISettingsTabPlugin,
+ *   SettingsSection,
+ * } from "@onlyoffice/docspace-plugin-sdk";
+ * import { DlpRules } from "./DlpRules";
+ *
+ * class Plugin implements ISettingsTabPlugin {
+ *   settingsTabItems: Map<string, ISettingsTabItem> = new Map();
+ *
+ *   constructor() {
+ *     this.addSettingsTabItem({
+ *       key: "dlp-rules",
+ *       label: "DLP",
+ *       section: SettingsSection.Security,
+ *       component: DlpRules
+ *     });
+ *   }
+ *
+ *   addSettingsTabItem = (item: ISettingsTabItem): void => {
+ *     this.settingsTabItems.set(item.key, item);
+ *   };
+ *
+ *   getSettingsTabItems = (): Map<string, ISettingsTabItem> => {
+ *     return this.settingsTabItems;
+ *   };
+ *
+ *   updateSettingsTabItem = (item: ISettingsTabItem): void => {
+ *     this.settingsTabItems.set(item.key, item);
+ *   };
+ * }
+ * ```
  */
 export interface ISettingsTabPlugin {
   /** The tabs, keyed by their `key`. */

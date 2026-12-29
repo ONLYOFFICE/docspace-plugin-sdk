@@ -24,6 +24,8 @@ import { IArticleWidgetItem } from "../items/IArticleWidgetItem";
  * [`IMessage`](../utils.md#imessage) with
  * [`Actions.updateArticleWidgetItem`](../../enums/Actions.md#updatearticlewidgetitem) to redraw the sidebar.
  *
+ * Available from version 4.1. Earlier versions ignore the scope.
+ *
  * @example
  *
  * ```typescript

@@ -23,6 +23,46 @@ import { IDashboardWidgetItem } from "../items/IDashboardWidgetItem";
  * After changing a widget through `updateDashboardWidgetItem`, return an
  * [`IMessage`](../utils.md#imessage) with
  * [`Actions.updateDashboardWidgetItems`](../../enums/Actions.md#updatedashboardwidgetitems) to redraw the page.
+ *
+ * Available from version 4.1. Earlier versions ignore the scope.
+ *
+ * @example
+ *
+ * The plugin class implements `IDashboardWidgetPlugin` and registers a "Pipeline" widget in the constructor.
+ * ONLYOFFICE Apps calls `getDashboardWidgetItems` to add the widget to the Home page.
+ *
+ * ```typescript
+ * import {
+ *   type IDashboardWidgetItem,
+ *   type IDashboardWidgetPlugin,
+ * } from "@onlyoffice/docspace-plugin-sdk";
+ * import { PipelineWidget } from "./PipelineWidget";
+ *
+ * class Plugin implements IDashboardWidgetPlugin {
+ *   dashboardWidgetItems: Map<string, IDashboardWidgetItem> = new Map();
+ *
+ *   constructor() {
+ *     this.addDashboardWidgetItem({
+ *       key: "crm-pipeline-widget",
+ *       title: "Pipeline",
+ *       description: "Open deals by stage",
+ *       component: PipelineWidget
+ *     });
+ *   }
+ *
+ *   addDashboardWidgetItem = (item: IDashboardWidgetItem): void => {
+ *     this.dashboardWidgetItems.set(item.key, item);
+ *   };
+ *
+ *   getDashboardWidgetItems = (): Map<string, IDashboardWidgetItem> => {
+ *     return this.dashboardWidgetItems;
+ *   };
+ *
+ *   updateDashboardWidgetItem = (item: IDashboardWidgetItem): void => {
+ *     this.dashboardWidgetItems.set(item.key, item);
+ *   };
+ * }
+ * ```
  */
 export interface IDashboardWidgetPlugin {
   /** The widgets, keyed by their `key`. */

@@ -23,6 +23,46 @@ import { IProfileTabItem } from "../items/IProfileTabItem";
  * After changing a tab through `updateProfileTabItem`, return an
  * [`IMessage`](../utils.md#imessage) with
  * [`Actions.updateProfileTabItems`](../../enums/Actions.md#updateprofiletabitems) to redraw the page.
+ *
+ * Available from version 4.1. Earlier versions ignore the scope.
+ *
+ * @example
+ *
+ * The plugin class implements `IProfileTabPlugin` and registers a "Calendar" tab in the constructor.
+ * ONLYOFFICE Apps calls `getProfileTabItems` to add the tab to the profile page.
+ * The component of the tab is shown in the [`IProfileTabItem`](../items/IProfileTabItem.md) example.
+ *
+ * ```typescript
+ * import {
+ *   type IProfileTabItem,
+ *   type IProfileTabPlugin,
+ * } from "@onlyoffice/docspace-plugin-sdk";
+ * import { CalendarSync } from "./CalendarSync";
+ *
+ * class Plugin implements IProfileTabPlugin {
+ *   profileTabItems: Map<string, IProfileTabItem> = new Map();
+ *
+ *   constructor() {
+ *     this.addProfileTabItem({
+ *       key: "calendar-sync",
+ *       label: "Calendar",
+ *       component: CalendarSync
+ *     });
+ *   }
+ *
+ *   addProfileTabItem = (item: IProfileTabItem): void => {
+ *     this.profileTabItems.set(item.key, item);
+ *   };
+ *
+ *   getProfileTabItems = (): Map<string, IProfileTabItem> => {
+ *     return this.profileTabItems;
+ *   };
+ *
+ *   updateProfileTabItem = (item: IProfileTabItem): void => {
+ *     this.profileTabItems.set(item.key, item);
+ *   };
+ * }
+ * ```
  */
 export interface IProfileTabPlugin {
   /** The tabs, keyed by their `key`. */

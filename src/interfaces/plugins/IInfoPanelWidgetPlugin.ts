@@ -23,6 +23,47 @@ import { IInfoPanelWidgetItem } from "../items/IInfoPanelWidgetItem";
  * After changing a widget through `updateInfoPanelWidgetItem`, return an
  * [`IMessage`](../utils.md#imessage) with
  * [`Actions.updateInfoPanelWidgetItems`](../../enums/Actions.md#updateinfopanelwidgetitems) to redraw the panel.
+ *
+ * Available from version 4.1. Earlier versions ignore the scope.
+ *
+ * @example
+ *
+ * The plugin class implements `IInfoPanelWidgetPlugin` and registers a widget for rooms in the constructor.
+ * ONLYOFFICE Apps calls `getInfoPanelWidgetItems` to add the widget to the info panel.
+ * The component of the widget is shown in the [`IInfoPanelWidgetItem`](../items/IInfoPanelWidgetItem.md) example.
+ *
+ * ```typescript
+ * import {
+ *   type IInfoPanelWidgetItem,
+ *   type IInfoPanelWidgetPlugin,
+ *   FilesType,
+ * } from "@onlyoffice/docspace-plugin-sdk";
+ * import { MeetingNow } from "./MeetingNow";
+ *
+ * class Plugin implements IInfoPanelWidgetPlugin {
+ *   infoPanelWidgetItems: Map<string, IInfoPanelWidgetItem> = new Map();
+ *
+ *   constructor() {
+ *     this.addInfoPanelWidgetItem({
+ *       key: "meeting-now",
+ *       component: MeetingNow,
+ *       filesType: [FilesType.room]
+ *     });
+ *   }
+ *
+ *   addInfoPanelWidgetItem = (item: IInfoPanelWidgetItem): void => {
+ *     this.infoPanelWidgetItems.set(item.key, item);
+ *   };
+ *
+ *   getInfoPanelWidgetItems = (): Map<string, IInfoPanelWidgetItem> => {
+ *     return this.infoPanelWidgetItems;
+ *   };
+ *
+ *   updateInfoPanelWidgetItem = (item: IInfoPanelWidgetItem): void => {
+ *     this.infoPanelWidgetItems.set(item.key, item);
+ *   };
+ * }
+ * ```
  */
 export interface IInfoPanelWidgetPlugin {
   /** The widgets, keyed by their `key`. */

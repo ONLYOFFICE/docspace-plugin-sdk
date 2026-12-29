@@ -23,6 +23,44 @@ import { IItemBadgeItem } from "../items/IItemBadgeItem";
  * After changing an item through `updateItemBadgeItem`, return an
  * [`IMessage`](../utils.md#imessage) with
  * [`Actions.updateItemBadgeItems`](../../enums/Actions.md#updateitembadgeitems) to redraw the badges.
+ *
+ * Available from version 4.1. Earlier versions ignore the scope.
+ *
+ * @example
+ *
+ * The plugin class implements `IItemBadgePlugin` and registers an item without badges in the constructor.
+ * ONLYOFFICE Apps calls `getItemBadgeItems` to draw the badges in the list of rooms.
+ * Filling `rooms` later is shown in the [`IItemBadgeItem`](../items/IItemBadgeItem.md) example.
+ *
+ * ```typescript
+ * import {
+ *   type IItemBadgeItem,
+ *   type IItemBadgePlugin,
+ * } from "@onlyoffice/docspace-plugin-sdk";
+ *
+ * class Plugin implements IItemBadgePlugin {
+ *   itemBadgeItems: Map<string, IItemBadgeItem> = new Map();
+ *
+ *   constructor() {
+ *     this.addItemBadgeItem({
+ *       key: "my-plugin-meetings",
+ *       rooms: {}
+ *     });
+ *   }
+ *
+ *   addItemBadgeItem = (item: IItemBadgeItem): void => {
+ *     this.itemBadgeItems.set(item.key, item);
+ *   };
+ *
+ *   getItemBadgeItems = (): Map<string, IItemBadgeItem> => {
+ *     return this.itemBadgeItems;
+ *   };
+ *
+ *   updateItemBadgeItem = (item: IItemBadgeItem): void => {
+ *     this.itemBadgeItems.set(item.key, item);
+ *   };
+ * }
+ * ```
  */
 export interface IItemBadgePlugin {
   /** The items, keyed by their `key`. */

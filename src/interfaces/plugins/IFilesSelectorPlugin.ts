@@ -23,6 +23,59 @@ import { IFilesSelectorItem } from "../items/IFilesSelectorItem";
  * After changing an item through `updateFilesSelectorItem`, return an
  * [`IMessage`](../utils.md#imessage) with
  * [`Actions.updateFilesSelectorItems`](../../enums/Actions.md#updatefilesselectoritems) to update the sections.
+ *
+ * Available from version 4.1. Earlier versions ignore the scope.
+ *
+ * @example
+ *
+ * The plugin class implements `IFilesSelectorPlugin` and registers a "CRM" section in the constructor.
+ * ONLYOFFICE Apps calls `getFilesSelectorItems` to add the section to the window.
+ *
+ * ```typescript
+ * import {
+ *   type IFilesSelectorItem,
+ *   type IFilesSelectorPlugin,
+ *   Actions,
+ *   ToastType,
+ * } from "@onlyoffice/docspace-plugin-sdk";
+ *
+ * class Plugin implements IFilesSelectorPlugin {
+ *   filesSelectorItems: Map<string, IFilesSelectorItem> = new Map();
+ *
+ *   constructor() {
+ *     this.addFilesSelectorItem({
+ *       key: "my-plugin-crm",
+ *       label: "CRM",
+ *       icon: "crm.svg",
+ *       getItems: async ({ folderId }) => ({
+ *         items: await loadDeals(folderId),
+ *         hasNextPage: false,
+ *         isSubmitDisabled: folderId === undefined
+ *       }),
+ *       onCopy: async ({ items, folderId, folderTitle }) => {
+ *         await copyToDeal(items, folderId);
+ *
+ *         return {
+ *           actions: [Actions.showToast],
+ *           toastProps: [{ type: ToastType.success, title: `Copied to ${folderTitle}` }]
+ *         };
+ *       }
+ *     });
+ *   }
+ *
+ *   addFilesSelectorItem = (item: IFilesSelectorItem): void => {
+ *     this.filesSelectorItems.set(item.key, item);
+ *   };
+ *
+ *   getFilesSelectorItems = (): Map<string, IFilesSelectorItem> => {
+ *     return this.filesSelectorItems;
+ *   };
+ *
+ *   updateFilesSelectorItem = (item: IFilesSelectorItem): void => {
+ *     this.filesSelectorItems.set(item.key, item);
+ *   };
+ * }
+ * ```
  */
 export interface IFilesSelectorPlugin {
   /** The items, keyed by their `key`. */

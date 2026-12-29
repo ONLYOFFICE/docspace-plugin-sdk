@@ -23,6 +23,48 @@ import { IArticleBadgeItem } from "../items/IArticleBadgeItem";
  * After changing an item through `updateArticleBadgeItem`, return an
  * [`IMessage`](../utils.md#imessage) with
  * [`Actions.updateArticleBadgeItems`](../../enums/Actions.md#updatearticlebadgeitems) to redraw the badges.
+ *
+ * Available from version 4.1. Earlier versions ignore the scope.
+ *
+ * @example
+ *
+ * The plugin class implements `IArticleBadgePlugin` and registers the messages of the Rooms section
+ * in the constructor. ONLYOFFICE Apps calls `getArticleBadgeItems` to add their number to the badge of the section.
+ *
+ * ```typescript
+ * import {
+ *   type IArticleBadgeItem,
+ *   type IArticleBadgePlugin,
+ * } from "@onlyoffice/docspace-plugin-sdk";
+ *
+ * class Plugin implements IArticleBadgePlugin {
+ *   articleBadgeItems: Map<string, IArticleBadgeItem> = new Map();
+ *
+ *   constructor() {
+ *     this.addArticleBadgeItem({
+ *       key: "my-plugin-approvals",
+ *       section: "rooms",
+ *       label: "Approvals",
+ *       count: 2,
+ *       notifications: {
+ *         onLoad: async () => ({ notifications: await loadApprovals() })
+ *       }
+ *     });
+ *   }
+ *
+ *   addArticleBadgeItem = (item: IArticleBadgeItem): void => {
+ *     this.articleBadgeItems.set(item.key, item);
+ *   };
+ *
+ *   getArticleBadgeItems = (): Map<string, IArticleBadgeItem> => {
+ *     return this.articleBadgeItems;
+ *   };
+ *
+ *   updateArticleBadgeItem = (item: IArticleBadgeItem): void => {
+ *     this.articleBadgeItems.set(item.key, item);
+ *   };
+ * }
+ * ```
  */
 export interface IArticleBadgePlugin {
   /** The items, keyed by their `key`. */

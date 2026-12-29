@@ -23,6 +23,46 @@ import { IProfileFieldItem } from "../items/IProfileFieldItem";
  * After changing a row through `updateProfileFieldItem`, return an
  * [`IMessage`](../utils.md#imessage) with
  * [`Actions.updateProfileFieldItems`](../../enums/Actions.md#updateprofilefielditems) to redraw the card.
+ *
+ * Available from version 4.1. Earlier versions ignore the scope.
+ *
+ * @example
+ *
+ * The plugin class implements `IProfileFieldPlugin` and registers a "Telegram" row in the constructor.
+ * ONLYOFFICE Apps calls `getProfileFieldItems` to add the row to the profile card.
+ * The component of the row is shown in the [`IProfileFieldItem`](../items/IProfileFieldItem.md) example.
+ *
+ * ```typescript
+ * import {
+ *   type IProfileFieldItem,
+ *   type IProfileFieldPlugin,
+ * } from "@onlyoffice/docspace-plugin-sdk";
+ * import { ConnectTelegram } from "./ConnectTelegram";
+ *
+ * class Plugin implements IProfileFieldPlugin {
+ *   profileFieldItems: Map<string, IProfileFieldItem> = new Map();
+ *
+ *   constructor() {
+ *     this.addProfileFieldItem({
+ *       key: "telegram",
+ *       label: "Telegram",
+ *       component: ConnectTelegram
+ *     });
+ *   }
+ *
+ *   addProfileFieldItem = (item: IProfileFieldItem): void => {
+ *     this.profileFieldItems.set(item.key, item);
+ *   };
+ *
+ *   getProfileFieldItems = (): Map<string, IProfileFieldItem> => {
+ *     return this.profileFieldItems;
+ *   };
+ *
+ *   updateProfileFieldItem = (item: IProfileFieldItem): void => {
+ *     this.profileFieldItems.set(item.key, item);
+ *   };
+ * }
+ * ```
  */
 export interface IProfileFieldPlugin {
   /** The rows, keyed by their `key`. */
