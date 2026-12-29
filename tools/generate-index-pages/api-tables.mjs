@@ -15,7 +15,8 @@ const LINK_WITH_FRAGMENT = /\]\(([^)#\s]*)#([^)\s]+)\)/g;
 // skipped when resolving which symbol a table belongs to.
 const GROUP_HEADINGS = new Set([
   "example", "examples", "properties", "methods", "parameters", "returns",
-  "type declaration", "enumeration members", "see", "remarks", "deprecated"
+  "type declaration", "enumeration members", "see", "remarks", "deprecated",
+  "extends", "extended by"
 ]);
 
 /**

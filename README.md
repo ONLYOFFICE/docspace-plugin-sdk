@@ -17,7 +17,7 @@ Plugins built with SDK 3.0.0 require ONLYOFFICE Apps 4.0.0 or higher. On an earl
 ## Functionality
 
 - Creating base plugins with the [npx](https://github.com/ONLYOFFICE/docspace-plugin-sdk/tree/master/npx) command.
-- Embedding plugins in context menu, info panel, profile menu, main button, article panel and the article sidebar using the corresponding [interfaces](https://github.com/ONLYOFFICE/docspace-plugin-sdk/tree/master/src/interfaces).
+- Embedding plugins in the context, main button and profile menus, the file and room lists, the info panel, the sidebar, the Home page, the profile page, the portal settings and the window for copying files, and adding interface themes, using the corresponding [interfaces](https://github.com/ONLYOFFICE/docspace-plugin-sdk/tree/master/src/interfaces).
 - Configuring plugin UI using the ONLYOFFICE Apps plugins [components](https://github.com/ONLYOFFICE/docspace-plugin-sdk/tree/master/src/interfaces/components).
 - Writing plugin UI as React components and connecting them to the portal with the hooks from the [@onlyoffice/docspace-plugin-sdk/react](https://github.com/ONLYOFFICE/docspace-plugin-sdk/tree/master/src/react) entry.
 

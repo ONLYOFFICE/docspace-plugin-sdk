@@ -164,7 +164,8 @@ export enum Actions {
 
   /**
    * Calls a function to update all the Home page widgets of the plugin,
-   * so a widget added or changed through "IDashboardWidgetPlugin" becomes visible.
+   * so a widget added or changed through
+   * [`IDashboardWidgetPlugin`](../interfaces/plugins/IDashboardWidgetPlugin.md) becomes visible.
    *
    * @example
    * ```typescript
@@ -177,7 +178,8 @@ export enum Actions {
 
   /**
    * Calls a function to update the plugin's sidebar widget,
-   * so a widget set through "IArticleWidgetPlugin" becomes visible.
+   * so a widget set through
+   * [`IArticleWidgetPlugin`](../interfaces/plugins/IArticleWidgetPlugin.md) becomes visible.
    *
    * @example
    * ```typescript
@@ -190,7 +192,8 @@ export enum Actions {
 
   /**
    * Calls a function to update the plugin's profile tabs,
-   * so a tab added or changed through "IProfileTabPlugin" becomes visible.
+   * so a tab added or changed through
+   * [`IProfileTabPlugin`](../interfaces/plugins/IProfileTabPlugin.md) becomes visible.
    *
    * @example
    * ```typescript
@@ -203,7 +206,8 @@ export enum Actions {
 
   /**
    * Calls a function to update the plugin's rows in the profile card,
-   * so a row added or changed through "IProfileFieldPlugin" becomes visible.
+   * so a row added or changed through
+   * [`IProfileFieldPlugin`](../interfaces/plugins/IProfileFieldPlugin.md) becomes visible.
    *
    * @example
    * ```typescript
@@ -216,7 +220,8 @@ export enum Actions {
 
   /**
    * Calls a function to update the plugin's widgets in the info panel,
-   * so a widget added or changed through "IInfoPanelWidgetPlugin" becomes visible.
+   * so a widget added or changed through
+   * [`IInfoPanelWidgetPlugin`](../interfaces/plugins/IInfoPanelWidgetPlugin.md) becomes visible.
    *
    * @example
    * ```typescript
@@ -229,7 +234,8 @@ export enum Actions {
 
   /**
    * Calls a function to update the plugin's tabs in the settings sections,
-   * so a tab added or changed through "ISettingsTabPlugin" becomes visible.
+   * so a tab added or changed through
+   * [`ISettingsTabPlugin`](../interfaces/plugins/ISettingsTabPlugin.md) becomes visible.
    *
    * @example
    * ```typescript
@@ -242,7 +248,8 @@ export enum Actions {
 
   /**
    * Calls a function to update the plugin's messages on the badges of the sidebar sections,
-   * so an item added or changed through "IArticleBadgePlugin" becomes visible.
+   * so an item added or changed through
+   * [`IArticleBadgePlugin`](../interfaces/plugins/IArticleBadgePlugin.md) becomes visible.
    *
    * @example
    * ```typescript
@@ -255,7 +262,8 @@ export enum Actions {
 
   /**
    * Calls a function to update the plugin's badges on the rooms in the list,
-   * so an item added or changed through "IItemBadgePlugin" becomes visible.
+   * so an item added or changed through
+   * [`IItemBadgePlugin`](../interfaces/plugins/IItemBadgePlugin.md) becomes visible.
    *
    * @example
    * ```typescript
@@ -268,7 +276,8 @@ export enum Actions {
 
   /**
    * Calls a function to update the plugin's sections in the window where the user picks a folder to copy
-   * files to, so an item added or changed through "IFilesSelectorPlugin" is shown the next time it is opened.
+   * files to, so an item added or changed through
+   * [`IFilesSelectorPlugin`](../interfaces/plugins/IFilesSelectorPlugin.md) is shown the next time it is opened.
    *
    * @example
    * ```typescript

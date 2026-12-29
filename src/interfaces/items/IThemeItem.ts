@@ -21,7 +21,7 @@ import { ThemeBase } from "../../enums/Theme";
 /**
  * The colors of a plugin theme, by role. A role is a color of the base theme, not a kind of
  * element: the portal paints everything the base paints with that color in the color given here.
- * The light and the dark theme do not give their colors to the same elements, so the comment of
+ * The light and the dark theme do not give their colors to the same elements, so the description of
  * each role names what its color mostly paints in each of them. A role that is left out keeps its
  * color from the base theme, and so does everything that has no role: the accent colors, which come
  * from the color scheme chosen in Customization, Appearance, and the status colors, such as errors

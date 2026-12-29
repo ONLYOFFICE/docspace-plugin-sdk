@@ -20,7 +20,7 @@ export const SECTIONS = [
     docsDir: "interfaces/components",
     title: "Components",
     description:
-      "UI components for building plugin interfaces — dialogs, buttons, inputs, and other visual elements. " +
+      "UI components for building plugin interfaces. " +
       "Compose them with `IModalDialog`, `IBox`, or other layout containers; overlays such as dialogs, toasts " +
       "and selectors are displayed by returning an `IMessage` with the matching " +
       "[Actions](../../enums/Actions.md) value from an event handler.",
@@ -31,8 +31,7 @@ export const SECTIONS = [
     docsDir: "interfaces/items",
     title: "Items",
     description:
-      "Plugin items that extend specific ONLYOFFICE Apps UI locations — context menus, file rows, info panels, " +
-      "profile menus, and navigation buttons.",
+      "Plugin items that extend specific ONLYOFFICE Apps UI locations or react to portal events.",
     usage:
       "Choose the item interface that matches the ONLYOFFICE Apps UI area you want to extend with your plugin action. " +
       "Items are registered through the matching [plugin type interface](../plugins/index.md). " +
@@ -48,16 +47,18 @@ export const SECTIONS = [
       "Every plugin must implement `IPlugin` plus one or more type-specific interfaces.",
     usage:
       "Implement the interface that matches the ONLYOFFICE Apps UI area you want to extend. " +
-      "Each plugin type registers its UI entries as [items](../items/index.md) kept in a `Map`.",
+      "Most plugin types register their UI entries as [items](../items/index.md) kept in a `Map`.",
     tableCaption: "Available plugin type interfaces:"
   },
   {
     docsDir: "interfaces/settings",
     title: "Settings",
     description:
-      "Interfaces for configuring plugin settings displayed in the ONLYOFFICE Apps admin and user settings panels.",
+      "Interfaces for the settings block that the administrator or the owner opens in the side panel of the plugin.",
     usage:
-      "Implement `ISettingsPlugin` and use `ISettings` to describe each configurable field.",
+      "Implement [`ISettingsPlugin`](../plugins/ISettingsPlugin.md) and describe the block with `ISettings`. " +
+      "To add a tab to a section of the portal settings, use " +
+      "[`ISettingsTabItem`](../items/ISettingsTabItem.md) instead.",
     tableCaption: "Settings interfaces:"
   },
   {
@@ -65,10 +66,10 @@ export const SECTIONS = [
     title: "React",
     description:
       "Hooks and runtime types for plugin UI written as React components. " +
-      "A component is handed to ONLYOFFICE Apps through one of the `*Component` props on an " +
-      "[item](../interfaces/items/index.md), a " +
-      "[modal dialog](../interfaces/components/IModalDialog.md) or the " +
-      "[settings block](../interfaces/settings/ISettings.md), and reads the portal " +
+      "A component is handed to ONLYOFFICE Apps through the `component` prop of an " +
+      "[item](../interfaces/items/index.md) or the " +
+      "[settings block](../interfaces/settings/ISettings.md), or `dialogBodyComponent` of a " +
+      "[modal dialog](../interfaces/components/IModalDialog.md), and reads the portal " +
       "selection, user, API and actions through these hooks.",
     usage:
       "Import from the `@onlyoffice/docspace-plugin-sdk/react` subpath, and keep `react` and " +
@@ -81,8 +82,7 @@ export const SECTIONS = [
     docsDir: "enums",
     title: "Enums",
     description:
-      "Enumerations for actions, component types, events, file types, security permissions, " +
-      "room types and other SDK-wide constants.",
+      "Enumerations of the SDK-wide constants.",
     usage:
       "Import and use these typed constants in place of raw strings throughout your plugin.",
     tableCaption: "Available enumerations:",
