@@ -71,7 +71,7 @@ import { IMessage, TReturnMessage } from "../utils";
  *
  * // flag to check if upload is in progress
  * let isUpload = false;
- * let intervalId: NodeJS.Timeout | null = null;
+ * let intervalId: ReturnType<typeof setInterval> | null = null;
  *
  * export const uploadButton: IFloatingOperationsButton = {
  *   id: "upload-button",

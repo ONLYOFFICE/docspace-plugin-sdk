@@ -33,10 +33,9 @@ import { IArticleNavigationItem } from "../items/IArticleNavigationItem";
  * import {
  *   type IArticleNavigationItem,
  *   type IArticleNavigationPlugin,
- *   type IPlugin,
  * } from "@onlyoffice/docspace-plugin-sdk";
  *
- * class MyPlugin implements IPlugin, IArticleNavigationPlugin {
+ * class Plugin implements IArticleNavigationPlugin {
  *   articleNavigationItems: Map<string, IArticleNavigationItem> = new Map();
  *
  *   addArticleNavigationItem = (item: IArticleNavigationItem): void => {

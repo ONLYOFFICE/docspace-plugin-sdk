@@ -39,18 +39,12 @@ import { IMessage } from "../utils";
  *       JSON.parse(value);
  *       return {
  *         actions: [Actions.updateProps],
- *         newProps: {
- *           value,
- *           hasError: false
- *         }
+ *         newProps: { ...configEditor, value, hasError: false }
  *       };
  *     } catch (error) {
  *       return {
  *         actions: [Actions.updateProps, Actions.showToast],
- *         newProps: {
- *           value,
- *           hasError: true
- *         },
+ *         newProps: { ...configEditor, value, hasError: true },
  *         toastProps: [{
  *           title: "Please check your JSON syntax",
  *           type: ToastType.error
@@ -79,10 +73,7 @@ import { IMessage } from "../utils";
  *     const hasError = value.length > 500;
  *     return {
  *       actions: [Actions.updateProps],
- *       newProps: {
- *         value,
- *         hasError
- *       }
+ *       newProps: { ...commentBox, value, hasError }
  *     };
  *   },
  *   placeholder: "Add your comment (max 500 characters)",

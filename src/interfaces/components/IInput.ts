@@ -33,9 +33,7 @@ import { IMessage } from "../utils";
  *   onChange: (value) => {
  *     return {
  *       actions: [Actions.updateProps],
- *       newProps: {
- *         value
- *       }
+ *       newProps: { ...searchInput, value }
  *     };
  *   },
  *   placeholder: "Search documents...",
@@ -60,10 +58,7 @@ import { IMessage } from "../utils";
  *     const hasError = value.length < 8;
  *     return {
  *       actions: [Actions.updateProps],
- *       newProps: {
- *         value,
- *         hasError
- *       }
+ *       newProps: { ...passwordInput, value, hasError }
  *     };
  *   },
  *   onBlur: (value) => {

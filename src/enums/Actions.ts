@@ -521,12 +521,14 @@ export enum Actions {
    * :::
    *
    * ```typescript
-   * onLoad(dispatchMessage) {
-   *   const message: IMessage = {
-   *     actions: [Actions.updateFloatingOperationsButton],
-   *     floatingOperationsButtonProps: { ...floatingOperationsButtonProps },
-   *   }
-   *   dispatchMessage(message)
+   * const uploadButton: IFloatingOperationsButton = {
+   *   id: "upload-button",
+   *   onLoad: (dispatchMessage) => {
+   *     dispatchMessage({
+   *       actions: [Actions.updateFloatingOperationsButton],
+   *       floatingOperationsButtonProps: { ...uploadButton, operationsCompleted: true },
+   *     })
+   *   },
    * }
    * ```
    */

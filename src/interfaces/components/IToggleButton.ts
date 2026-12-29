@@ -25,19 +25,18 @@ import { IMessage } from "../utils";
  *
  * @example
  *
- * Theme switcher with custom margin
+ * View switcher with custom margin
  *
  * ```typescript
- * const darkModeToggle: IToggleButton = {
- *   label: "Dark Mode",
+ * const compactViewToggle: IToggleButton = {
+ *   label: "Compact view",
  *   isChecked: false,
  *   onChange: () => {
+ *     compactViewToggle.isChecked = !compactViewToggle.isChecked;
+ *
  *     return {
- *       actions: [Actions.updateProps, Actions.updateTheme],
- *       newProps: {
- *         isChecked: true
- *       },
- *       theme: "dark"
+ *       actions: [Actions.updateProps],
+ *       newProps: compactViewToggle
  *     };
  *   },
  *   style: {
@@ -56,14 +55,14 @@ import { IMessage } from "../utils";
  *   isChecked: true,
  *   isDisabled: !hasNotificationPermission,
  *   onChange: () => {
+ *     notificationsToggle.isChecked = !notificationsToggle.isChecked;
+ *
  *     return {
  *       actions: [Actions.updateProps, Actions.showToast],
- *       newProps: {
- *         isChecked: false
- *       },
+ *       newProps: notificationsToggle,
  *       toastProps: [{
  *         type: ToastType.info,
- *         title: "Notifications disabled",
+ *         title: notificationsToggle.isChecked ? "Notifications enabled" : "Notifications disabled",
  *         timeout: 3000
  *       }]
  *     };
@@ -80,11 +79,11 @@ import { IMessage } from "../utils";
  *   label: "Auto-save",
  *   isChecked: true,
  *   onChange: () => {
+ *     autoSaveToggle.isChecked = !autoSaveToggle.isChecked;
+ *
  *     return {
  *       actions: [Actions.updateProps],
- *       newProps: {
- *         isChecked: false
- *       }
+ *       newProps: autoSaveToggle
  *     };
  *   },
  *   style: {

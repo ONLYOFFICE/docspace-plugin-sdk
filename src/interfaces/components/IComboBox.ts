@@ -55,9 +55,7 @@ import { IMessage } from "../utils";
  *   onSelect: (item) => {
  *     return {
  *       actions: [Actions.updateProps, Actions.showToast],
- *       newProps: {
- *         selectedOption: item
- *       },
+ *       newProps: { ...languageSelector, selectedOption: item },
  *       toastProps: [{
  *         title: `Interface language changed to ${item.label}`,
  *         type: ToastType.success

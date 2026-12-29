@@ -28,20 +28,25 @@ import { IMessage } from "../utils";
  * Privacy policy checkbox with submit button state control
  *
  * ```typescript
+ * const submitButton: IButton = {
+ *   label: "Submit",
+ *   size: ButtonSize.normal,
+ *   isDisabled: true,
+ *   onClick: () => submitForm()
+ * }
+ *
  * const privacyCheckbox: ICheckbox = {
  *   isChecked: false,
  *   label: "I agree to the Privacy Policy",
  *   onChange: () => {
+ *     privacyCheckbox.isChecked = !privacyCheckbox.isChecked;
+ *
  *     return {
  *       actions: [Actions.updateProps, Actions.updateContext],
- *       newProps: {
- *         isChecked: !privacyCheckbox.isChecked
- *       },
+ *       newProps: privacyCheckbox,
  *       contextProps: [{
  *         name: "submitButton",
- *         props: {
- *           isDisabled: !privacyCheckbox.isChecked
- *         }
+ *         props: { ...submitButton, isDisabled: !privacyCheckbox.isChecked }
  *       }]
  *     };
  *   },

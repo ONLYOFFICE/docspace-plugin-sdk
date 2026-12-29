@@ -87,47 +87,35 @@ export interface IPostMessage {
  *
  * @example
  *
- * Form submission with validation and toast notification
+ * Form submission with toast notification. The submit button returns the message, so `newProps`
+ * updates the button and `contextProps` updates the input.
  *
  * ```typescript
  * const formSubmissionMessage: IMessage = {
  *   actions: [Actions.updateProps, Actions.showToast, Actions.updateContext],
- *   newProps: {
- *     type: "input",
- *     id: "email-input",
- *     value: "user@example.com",
- *     isDisabled: true
- *   },
+ *   newProps: { ...submitButton, label: "Submitted", isDisabled: true },
  *   toastProps: [{
  *     type: ToastType.success,
  *     title: "Your data has been saved successfully"
  *   }],
  *   contextProps: [{
- *     name: "submit-button",
- *     props: {
- *       type: "button",
- *       label: "Submitted",
- *       isDisabled: true
- *     }
+ *     name: "email-input",
+ *     props: { ...emailInput, value: "user@example.com", isDisabled: true }
  *   }]
  * };
  * ```
  *
  * @example
  *
- * Dynamic form field updates with error handling
+ * Dynamic form field updates with error handling. The country combo box returns the message
+ * and fills the combo box of states.
  *
  * ```typescript
  * const fieldUpdateMessage: IMessage = {
  *   actions: [Actions.updateProps, Actions.showToast, Actions.updateContext],
  *   newProps: {
- *     type: "comboBox",
- *     id: "country-select",
- *     options: [
- *       { value: "us", label: "United States" },
- *       { value: "uk", label: "United Kingdom" }
- *     ],
- *     value: "us"
+ *     ...countrySelect,
+ *     selectedOption: { key: "us", label: "United States" }
  *   },
  *   toastProps: [{
  *     type: ToastType.error,
@@ -136,10 +124,10 @@ export interface IPostMessage {
  *   contextProps: [{
  *     name: "state-select",
  *     props: {
- *       type: "comboBox",
+ *       ...stateSelect,
  *       options: [
- *         { value: "ca", label: "California" },
- *         { value: "ny", label: "New York" }
+ *         { key: "ca", label: "California" },
+ *         { key: "ny", label: "New York" }
  *       ],
  *       isDisabled: false
  *     }
@@ -156,6 +144,7 @@ export interface IMessage {
 
   /**
    * Defines the properties that update the state of the items which interact with the users.
+   * They replace all the current properties of the item, so pass the complete set.
    * This parameter is used only with Actions.updateProps.
    */
   newProps?: IInput | ICheckbox | IToggleButton | IButton | ITextArea | IComboBox;
@@ -170,7 +159,7 @@ export interface IMessage {
    * Defines the properties that update the state of the parent or child item after the event was executed.
    * Contains an array of objects with:
    * - name: Defines the item name
-   * - props: Defines the new properties for the parent or child item
+   * - props: Defines the new properties for the parent or child item. They replace all its current properties
    */
   contextProps?: {
     name: string;

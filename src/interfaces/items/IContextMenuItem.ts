@@ -54,7 +54,7 @@ type GroupItem = {
  * File analysis with progress reporting
  *
  * ```typescript
- * const analyzeFile: IContextMenuItem = {
+ * const analyzeFileItem: IContextMenuItem = {
  *   key: "analyze-file",
  *   label: "Analyze File",
  *   icon: "analysis-icon.svg",

@@ -75,6 +75,7 @@ import { IMessage } from "../utils";
  *       return { actions: [Actions.updateContextMenuItems] };
  *     } catch (error) {
  *       console.error("Failed to log file rename:", error);
+ *       return {};
  *     }
  *   },
  *   usersTypes: [

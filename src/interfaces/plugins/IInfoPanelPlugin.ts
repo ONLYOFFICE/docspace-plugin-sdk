@@ -48,6 +48,7 @@ import { IInfoPanelItem } from "../items";
  *         onClick: async (id) => {
  *           try {
  *             await getDocumentInfo(id);
+ *             return {};
  *           } catch (error) {
  *             return {
  *               actions: [Actions.showToast],

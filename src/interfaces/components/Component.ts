@@ -197,11 +197,11 @@ type ButtonGroup = {
  *   isChecked: false,
  *   label: "Enable notifications",
  *   onChange: () => {
+ *     checkbox.isChecked = !checkbox.isChecked;
+ *
  *     return {
  *       actions: [Actions.updateProps],
- *       newProps: {
- *         isChecked: !checkbox.isChecked
- *       }
+ *       newProps: checkbox
  *     };
  *   },
  *   truncate: false,
