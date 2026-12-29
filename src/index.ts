@@ -37,7 +37,8 @@ import {
   IThemePlugin,
   ISettingsTabPlugin,
   IArticleBadgePlugin,
-  IItemBadgePlugin
+  IItemBadgePlugin,
+  IFilesSelectorPlugin
 } from "./interfaces/plugins";
 
 import {
@@ -61,6 +62,12 @@ import {
   IArticleBadgeItem,
   IItemBadge,
   IItemBadgeItem,
+  IFilesSelectorItem,
+  TFilesSelectorEntry,
+  TFilesSelectorRequest,
+  TFilesSelectorPage,
+  TFilesSelectorNewFolder,
+  TFilesSelectorCopy,
   IFileItem,
   File
 } from "./interfaces/items";
@@ -129,6 +136,8 @@ import {
   TSelector,
   TBaseSelector,
   TFilesSelector,
+  TFilesSelectorSection,
+  TFilesSelectorSectionSubmit,
   TGroupsSelector,
   TPeopleSelector,
   TRoomSelector,
@@ -182,6 +191,12 @@ export {
   IArticleBadgeItem,
   IItemBadge,
   IItemBadgeItem,
+  IFilesSelectorItem,
+  TFilesSelectorEntry,
+  TFilesSelectorRequest,
+  TFilesSelectorPage,
+  TFilesSelectorNewFolder,
+  TFilesSelectorCopy,
   IFilePlugin,
   IPostMessagePlugin,
   IArticleButtonPlugin,
@@ -195,6 +210,7 @@ export {
   ISettingsTabPlugin,
   IArticleBadgePlugin,
   IItemBadgePlugin,
+  IFilesSelectorPlugin,
   IContextMenuItem,
   IInfoPanelItem,
   IInfoPanelSubMenu,
@@ -271,6 +287,8 @@ export {
   TSelector,
   TBaseSelector,
   TFilesSelector,
+  TFilesSelectorSection,
+  TFilesSelectorSectionSubmit,
   TGroupsSelector,
   TPeopleSelector,
   TRoomSelector,

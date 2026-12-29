@@ -96,7 +96,11 @@ export {
   TSelectorSubmitButton
 } from "./IBaseSelector";
 
-export { TFilesSelector } from "./IFilesSelector";
+export {
+  TFilesSelector,
+  TFilesSelectorSection,
+  TFilesSelectorSectionSubmit
+} from "./IFilesSelector";
 export { TGroupsSelector } from "./IGroupsSelector";
 export { TPeopleSelector } from "./IPeopleSelector";
 export { TRoomSelector } from "./IRoomSelector";

@@ -45,6 +45,7 @@ import { getThemeTemp } from "./helpers/theme.js";
 import { getSettingsTabTemp } from "./helpers/settingsTab.js";
 import { getArticleBadgeTemp } from "./helpers/articleBadge.js";
 import { getItemBadgeTemp } from "./helpers/itemBadge.js";
+import { getFilesSelectorTemp } from "./helpers/filesSelector.js";
 
 const CURR_DIR = process.cwd();
 
@@ -142,6 +143,7 @@ export default plugin;
         const withSettingsTab = scopes.includes("SettingsTab");
         const withArticleBadge = scopes.includes("ArticleBadge");
         const withItemBadge = scopes.includes("ItemBadge");
+        const withFilesSelector = scopes.includes("FilesSelector");
 
         const { apiVars, apiMeth, IApiPlugin } = getApiTemp(withApi);
         const { settingsVars, settingsMeth, ISettingsPlugin, ISettings } =
@@ -246,6 +248,12 @@ export default plugin;
           itemBadgeVars,
           itemBadgeMeth,
         } = getItemBadgeTemp(withItemBadge);
+        const {
+          IFilesSelectorPlugin,
+          IFilesSelectorItem,
+          filesSelectorVars,
+          filesSelectorMeth,
+        } = getFilesSelectorTemp(withFilesSelector);
 
         if (withApi) {
           pluginsImpIns += `, ${IApiPlugin}`;
@@ -347,6 +355,11 @@ export default plugin;
           pluginsIns += `, ${IItemBadgePlugin}`;
         }
 
+        if (withFilesSelector) {
+          pluginsImpIns += `, ${IFilesSelectorPlugin}, ${IFilesSelectorItem} `;
+          pluginsIns += `, ${IFilesSelectorPlugin}`;
+        }
+
         let nameIns = `${pluginName}`;
         let contentIns = `
   ${status}
@@ -370,6 +383,7 @@ export default plugin;
           ${settingsTabVars}
           ${articleBadgeVars}
           ${itemBadgeVars}
+          ${filesSelectorVars}
           ${onLoadCallback}
           ${updateStatus}
           ${getStatus}
@@ -393,7 +407,8 @@ export default plugin;
           ${themeMeth}
           ${settingsTabMeth}
           ${articleBadgeMeth}
-          ${itemBadgeMeth}`;
+          ${itemBadgeMeth}
+          ${filesSelectorMeth}`;
 
         template = template
           .replaceAll("pluginsImpIns", pluginsImpIns)

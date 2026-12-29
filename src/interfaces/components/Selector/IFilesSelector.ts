@@ -18,6 +18,12 @@
 
 import { FilesExst, FilesSecurity, Security } from "../../../enums";
 import { FilterType } from "../../../enums/Utility";
+import {
+  TFilesSelectorEntry,
+  TFilesSelectorNewFolder,
+  TFilesSelectorPage,
+  TFilesSelectorRequest
+} from "../../items/IFilesSelectorItem";
 import { TReturnMessage } from "../../utils";
 import {
   TBreadCrumbItem,
@@ -101,7 +107,10 @@ export type TFilesSelector = TSelectorHeader &
   TSelectorSearchCreate &
   TSelectorCancelButton &
   Pick<TSelectorSubmitButton, "submitButtonLabel"> & {
-    /** If true, allows multiple items to be selected. */
+    /**
+     * If true, allows multiple items to be selected. The files selected in one of the plugin's own `sections` come
+     * together to `onSubmit` of that section.
+     */
     isMultiSelect?: boolean;
     /** If true, displays breadcrumb navigation. */
     withBreadCrumbs?: boolean;
@@ -130,6 +139,17 @@ export type TFilesSelector = TSelectorHeader &
     footerCheckboxLabel?: string;
     /** File type filter. */
     filterParam?: FilterType;
+    /**
+     * The sections of the plugin at the root level, after the portal's ones. They let the user choose between
+     * the portal and an outside service in one window. Set `openRoot` and `withBreadCrumbs` to show the root level.
+     *
+     * With `filterParam` the user can select the files of a section as well as the files of the portal; without it
+     * they are grayed out. The filter itself is not applied to a section: return only the files that fit.
+     *
+     * Inside a section, its own callbacks replace `onSubmit`, `onSelect`, `getIsDisabled` and `withCreate`
+     * of the selector.
+     */
+    sections?: TFilesSelectorSection[];
     /** A callback function to determine if the submit button should be disabled. */
     getIsDisabled: (params: TGetIsDisabledParams) => boolean;
     /** A callback function that is triggered when the submit button is clicked. */
@@ -137,6 +157,98 @@ export type TFilesSelector = TSelectorHeader &
     /** A callback function that is triggered when an item is selected. */
     onSelect?: (id: string | number | undefined) => TReturnMessage;
   };
+
+/**
+ * What the user has chosen in a section of the plugin.
+ */
+export type TFilesSelectorSectionSubmit = {
+  /** The ID of the open folder. It is `undefined` for the top level of the section. */
+  folderId?: string | number;
+  /** The name of the open folder, or the `label` of the section for its top level. */
+  folderTitle: string;
+  /**
+   * The selected files of the section. With `isMultiSelect` there can be several, from other folders of the section
+   * too. It is empty when the user chose the open folder.
+   */
+  files: Pick<TFilesSelectorEntry, "id" | "label">[];
+  /** The name of the file entered in the footer input. */
+  fileName: string;
+  /** The checked state of the footer checkbox. */
+  isChecked: boolean;
+};
+
+/**
+ * Describes a section the plugin adds to the file selector it opens. The portal draws the list, the search and the
+ * buttons; the plugin returns the folders and files of its service and handles the choice.
+ *
+ * To add a section to the window where the user picks a folder to copy files to,
+ * use [`IFilesSelectorItem`](../items/IFilesSelectorItem.md).
+ *
+ * @example
+ *
+ * Attaching a file from the portal or from a CRM
+ *
+ * ```typescript
+ * const filesSelectorProps: TFilesSelector = {
+ *   submitButtonLabel: "Attach",
+ *   openRoot: true,
+ *   withBreadCrumbs: true,
+ *   withSearch: true,
+ *   filterParam: FilterType.DocumentsOnly,
+ *   getIsDisabled: ({ selectedFileInfo }) => !selectedFileInfo,
+ *   onSubmit: ({ selectedFileInfo }) => attachPortalFile(selectedFileInfo),
+ *   sections: [
+ *     {
+ *       key: "crm",
+ *       label: "CRM",
+ *       icon: "crm.svg",
+ *       getItems: async ({ folderId, search, startIndex }) => {
+ *         const { files, total } = await loadCrmFiles({ parentId: folderId, search, offset: startIndex });
+ *
+ *         return {
+ *           items: files.map(({ id, name }) => ({ id, label: name, itemType: "file" })),
+ *           hasNextPage: startIndex + files.length < total,
+ *           isSubmitDisabled: true
+ *         };
+ *       },
+ *       onSubmit: ({ files }) => attachCrmFiles(files)
+ *     }
+ *   ]
+ * };
+ * ```
+ */
+export type TFilesSelectorSection = {
+  /** The section identifier, unique among the sections of the selector. */
+  key: string;
+  /** The name of the section. */
+  label: string;
+  /**
+   * The icon of the section: a 16x16 file from the plugin's `assets` folder. An SVG shape with
+   * `fill="currentColor"` takes the color of the portal's section icons in every theme.
+   */
+  icon: string;
+  /**
+   * Returns the folders and files to list. Called when the user opens the section or a folder, searches, or scrolls
+   * the list to the end.
+   *
+   * If it throws an error, the error message is shown. The user goes back to the list of sections if a folder did not
+   * open, and keeps the entries already loaded if a search or a next page failed.
+   */
+  getItems: (request: TFilesSelectorRequest) => Promise<TFilesSelectorPage>;
+  /**
+   * Creates a folder in the open one and returns it; the portal adds it to the list. With this callback the list
+   * starts with the **New folder** row, except for the folders returned with `isCreateFolderDisabled`.
+   *
+   * If it throws an error, the error message is shown and nothing is added.
+   */
+  onCreateFolder?: (params: TFilesSelectorNewFolder) => Promise<TFilesSelectorEntry>;
+  /**
+   * Called instead of `onSubmit` of the selector when the user confirms a folder or files of the section. The button
+   * shows a loader until the callback finishes. Return [`Actions.closeSelector`](../../enums/Actions.md#closeselector)
+   * to close the selector. If it throws an error, the error message is shown and the selector stays open.
+   */
+  onSubmit: (params: TFilesSelectorSectionSubmit) => TReturnMessage;
+};
 
 /**
  * Represents information about a selected file.

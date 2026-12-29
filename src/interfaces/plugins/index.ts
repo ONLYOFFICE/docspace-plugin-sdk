@@ -85,6 +85,7 @@ import { IThemePlugin } from "./IThemePlugin";
 import { ISettingsTabPlugin } from "./ISettingsTabPlugin";
 import { IArticleBadgePlugin } from "./IArticleBadgePlugin";
 import { IItemBadgePlugin } from "./IItemBadgePlugin";
+import { IFilesSelectorPlugin } from "./IFilesSelectorPlugin";
 
 export {
   IPlugin,
@@ -108,4 +109,5 @@ export {
   ISettingsTabPlugin,
   IArticleBadgePlugin,
   IItemBadgePlugin,
+  IFilesSelectorPlugin,
 };

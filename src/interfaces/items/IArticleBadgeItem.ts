@@ -95,7 +95,8 @@ export interface IArticleBadgeItem {
    * [`roomId`](../utils.md#roomid) is that room, without `onMarkAsRead`: it answers for all the messages at once.
    *
    * It does not depend on `count` and may count something else, for example unread messages of the room's chat
-   * while `count` is the number of rooms that have them. Private rooms take no numbers.
+   * while `count` is the number of rooms that have them. The numbers are not shown on private rooms, room
+   * templates, archived rooms and the items of the AI Chat section.
    */
   rooms?: Record<string, number>;
 

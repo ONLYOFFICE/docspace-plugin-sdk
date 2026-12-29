@@ -69,6 +69,14 @@ import { IThemeItem, IThemePalette } from "./IThemeItem";
 import { ISettingsTabItem } from "./ISettingsTabItem";
 import { IArticleBadgeItem } from "./IArticleBadgeItem";
 import { IItemBadge, IItemBadgeItem } from "./IItemBadgeItem";
+import {
+  IFilesSelectorItem,
+  TFilesSelectorEntry,
+  TFilesSelectorRequest,
+  TFilesSelectorPage,
+  TFilesSelectorNewFolder,
+  TFilesSelectorCopy
+} from "./IFilesSelectorItem";
 
 export {
   IContextMenuItem,
@@ -92,5 +100,11 @@ export {
   ISettingsTabItem,
   IArticleBadgeItem,
   IItemBadge,
-  IItemBadgeItem
+  IItemBadgeItem,
+  IFilesSelectorItem,
+  TFilesSelectorEntry,
+  TFilesSelectorRequest,
+  TFilesSelectorPage,
+  TFilesSelectorNewFolder,
+  TFilesSelectorCopy
 };

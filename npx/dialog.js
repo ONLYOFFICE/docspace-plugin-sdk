@@ -85,6 +85,7 @@ const scopes = [
   { name: "Settings tab", value: "SettingsTab" },
   { name: "Article badge", value: "ArticleBadge" },
   { name: "Item badge", value: "ItemBadge" },
+  { name: "Files selector", value: "FilesSelector" },
 ];
 
 const scopesQuestion = {

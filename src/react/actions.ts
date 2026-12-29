@@ -480,6 +480,18 @@ export interface PluginActions {
    * ```
    */
   updateItemBadgeItems(): void;
+
+  /**
+   * Update the plugin's sections in the window where the user picks a folder to copy files to,
+   * after adding or changing them.
+   *
+   * @example
+   * ```ts
+   * plugin.addFilesSelectorItem(crmItem);
+   * updateFilesSelectorItems();
+   * ```
+   */
+  updateFilesSelectorItems(): void;
 }
 
 /** The HTTP methods the portal API is reachable with. */
