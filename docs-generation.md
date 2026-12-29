@@ -197,7 +197,7 @@ Conventions:
 
 ## Adding a new section or page
 
-- **New source file** in an existing entry-point glob — nothing else to do; the page, section index row, and sidebar entry appear on the next run.
+- **New source file** in an existing entry-point glob — the page, section index row, and sidebar entry appear on the next run. The prose around them does not change by itself: reread the section's `description` and `usage` in `tools/constants/sections.mjs` and the other places listed under **Hand-written lists** in the `review-branch` skill.
 - **New directory/section** requires three edits:
   1. `typedoc.config.mjs` — add the entry point (and exclude its barrel `index.ts`);
   2. `tools/constants/sections.mjs` — add a `Section` entry (title, description, usage, table caption);
