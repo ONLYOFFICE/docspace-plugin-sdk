@@ -43,6 +43,7 @@ import {
 
 import {
   IContextMenuItem,
+  GroupItem,
   IInfoPanelItem,
   IInfoPanelSubMenu,
   IMainButtonItem,
@@ -213,6 +214,7 @@ export {
   IItemBadgePlugin,
   IFilesSelectorPlugin,
   IContextMenuItem,
+  GroupItem,
   IInfoPanelItem,
   IInfoPanelSubMenu,
   IMainButtonItem,

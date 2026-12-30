@@ -56,7 +56,7 @@ import { IFileItem, File } from "./IFileItem";
 import { IEventListenerItem } from "./IEventListenerItem";
 import { IProfileMenuItem } from "./IProfileMenuItem";
 import { IInfoPanelItem, IInfoPanelSubMenu } from "./IInfoPanelItem";
-import { IContextMenuItem } from "./IContextMenuItem";
+import { IContextMenuItem, GroupItem } from "./IContextMenuItem";
 import { IMainButtonItem } from "./IMainButtonItem";
 import { IArticleButtonItem } from "./IArticleButtonItem";
 import { IArticleNavigationItem, IDashboardCard } from "./IArticleNavigationItem";
@@ -80,6 +80,7 @@ import {
 
 export {
   IContextMenuItem,
+  GroupItem,
   IInfoPanelItem,
   IInfoPanelSubMenu,
   IMainButtonItem,

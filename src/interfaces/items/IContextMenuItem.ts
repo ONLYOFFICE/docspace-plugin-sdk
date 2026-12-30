@@ -30,7 +30,8 @@ import {
 
 import { IMessage } from "../utils";
 
-type GroupItem = {
+/** A selected file, folder, room, person or group that `onGroupClick` gets. */
+export type GroupItem = {
   /**
    * The id of the selected entity (files/folders/rooms/people/groups)
    */

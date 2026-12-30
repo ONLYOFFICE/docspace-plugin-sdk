@@ -104,7 +104,8 @@
   history entry, instead of adding one, for a path that is already open, from version 4.1
 - The type of `itemType` in `onGroupClick` of `IContextMenuItem` also includes `member`, `guest` and
   `group`. Only an item with `contactTypes` gets these values, so the other items work as before, but
-  code that repeats the former three values in a type of its own may need the new ones to compile
+  code that repeats the former three values in a type of its own may no longer compile: use
+  `GroupItem` instead, which the SDK exports now
 
 ## Fixed
 
