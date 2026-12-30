@@ -66,7 +66,7 @@ Each plugin type contains `*Item` interfaces (e.g., `IContextMenuItem`, `IInfoPa
 - `withPluginRuntime` — HOC wrapping a component that the client renders outside the portal's provider tree
 - `usePluginRuntime`, `useCurrentFile`, `useCurrentUser`, `usePluginActions`, `usePluginAPI`, `usePluginSettings`
 - `PluginAPIClient` (`request` plus `get`/`post`/`put`/`patch`/`delete`), `PluginApiError`, the `isPluginApiError` guard
-- Types: `PluginRuntime`, `PluginActions`, `PluginSettingsClient`, `TCurrentFile`, `TCurrentUser`
+- Types: `PluginRuntime`, `PluginActions`, `PluginSettingsClient`, `TCurrentFile`, `TCurrentContact`, `TCurrentUser`
 
 `react` is an **optional** peer dependency (`>=19.0.0`) — plugins that use no React components never install it.
 

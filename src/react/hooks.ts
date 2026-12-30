@@ -108,7 +108,8 @@ export function withPluginRuntime(Component: React.ComponentType) {
  * @remarks
  * Prefer the focused hooks ([`useCurrentFile`](#usecurrentfile), [`usePluginActions`](#usepluginactions),
  * etc.) when you only need a single slice of the runtime — they are more
- * readable and produce narrower TypeScript types.
+ * readable and produce narrower TypeScript types. `currentContact` has no hook
+ * of its own, so read it here.
  *
  * @throws {Error} When called outside a plugin component rendered by ONLYOFFICE Apps.
  *

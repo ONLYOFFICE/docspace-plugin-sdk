@@ -19,6 +19,7 @@
 import type { PluginActions } from "./actions";
 import type { PluginAPIClient } from "./api";
 import type { PluginSettingsClient } from "./settings";
+import type { ContactType } from "../enums/ContactType";
 
 /**
  * Metadata of the file, folder or room currently selected in the ONLYOFFICE Apps UI.
@@ -48,6 +49,21 @@ export interface TCurrentFile {
 }
 
 /**
+ * Person or group selected in the Contacts section.
+ * Read it from `currentContact` of [`usePluginRuntime`](hooks.md#usepluginruntime).
+ */
+export interface TCurrentContact {
+  /** User or group GUID. */
+  id: string;
+  /** Name, e.g. `"Jane Smith"`, or the email address of a person who has no name yet. */
+  displayName: string;
+  /** Email address. Present only for people. */
+  email?: string;
+  /** Whether it is a member, a guest or a group. */
+  type: ContactType;
+}
+
+/**
  * Profile of the user currently authenticated in the portal.
  * Returned by [`useCurrentUser`](hooks.md#usecurrentuser).
  */
@@ -74,6 +90,11 @@ export interface TCurrentUser {
 export interface PluginRuntime {
   /** The file, folder or room currently selected in the portal UI. `null` when nothing is selected. */
   currentFile: TCurrentFile | null;
+  /**
+   * The person or group selected in Contacts, for an info panel widget displayed there and for a dialog
+   * it opens. `null` for the other components. Available from version 4.1.
+   */
+  currentContact?: TCurrentContact | null;
   /** The authenticated portal user. `null` while the user profile is loading. */
   currentUser: TCurrentUser | null;
   /** Portal-side UI actions (toasts, modals, navigation, …). */

@@ -18,7 +18,7 @@
 
 import type { ComponentType } from "react";
 
-import { Devices, RoomsType, Security, UserRole, UsersType } from "../../enums";
+import { ContactType, Devices, RoomsType, Security, UserRole, UsersType } from "../../enums";
 import { FilesExst, FilesSecurity, FilesType } from "../../enums/Files";
 import type { TInfoPanelTab } from "../utils";
 
@@ -28,6 +28,9 @@ import type { TInfoPanelTab } from "../utils";
  * it stays on each of the portal's own tabs, or on those listed in `tabs`, and scrolls with the tab
  * content. Plugin tabs show no widgets. Widgets of several plugins go one under another, in the
  * order of the plugin names.
+ *
+ * With `contactTypes`, the widget is displayed in the Contacts section, under the name of the
+ * selected person or group.
  *
  * The component decides whether there is something to show: when it renders `null`, the panel looks
  * as it does without the plugin. The info panel shows no widgets for several selected items, in the
@@ -86,6 +89,36 @@ import type { TInfoPanelTab } from "../utils";
  *   tabs: ["info_members", "info_details"],
  * };
  * ```
+ *
+ * @example
+ *
+ * A button to write to a member, under their name in Contacts
+ *
+ * ```tsx
+ * import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit";
+ * import { usePluginRuntime } from "@onlyoffice/docspace-plugin-sdk/react";
+ * import { ContactType, IInfoPanelWidgetItem } from "@onlyoffice/docspace-plugin-sdk";
+ *
+ * function WriteToMember() {
+ *   const { currentContact, actions } = usePluginRuntime();
+ *   if (!currentContact) return null;
+ *
+ *   return (
+ *     <Button
+ *       scale
+ *       size={ButtonSize.normal}
+ *       label="Write"
+ *       onClick={() => actions.navigate(`/p/my-chat?user=${currentContact.id}`)}
+ *     />
+ *   );
+ * }
+ *
+ * const writeWidget: IInfoPanelWidgetItem = {
+ *   key: "write-to-member",
+ *   component: WriteToMember,
+ *   contactTypes: [ContactType.member],
+ * };
+ * ```
  */
 export interface IInfoPanelWidgetItem {
   /** The unique item identifier, across all the installed plugins. */
@@ -94,16 +127,25 @@ export interface IInfoPanelWidgetItem {
   /**
    * The React component rendered as the widget. It can use the hooks from
    * `@onlyoffice/docspace-plugin-sdk/react`; [`useCurrentFile`](../../react/hooks.md#usecurrentfile)
-   * returns the selected file, folder or room. Render `null` when there is nothing to show.
+   * returns the selected file, folder or room, and `currentContact` of
+   * [`usePluginRuntime`](../../react/hooks.md#usepluginruntime) is the selected person or group.
+   * Render `null` when there is nothing to show.
    */
   component: ComponentType;
 
   /**
    * The types of items for which the widget is displayed. Works like
    * [`filesType`](IInfoPanelItem.md#filestype) of an info panel tab.
-   * If omitted, the widget is displayed for any item.
+   * If omitted, the widget is displayed for any item, or only in Contacts if `contactTypes` is specified.
    */
   filesType?: FilesType[];
+
+  /**
+   * The people and groups of the Contacts section for which the widget is displayed.
+   * Of the other filters, only `itemId`, `usersTypes`, `devices`, `users` and `groups` are checked there.
+   * If omitted, the widget is not displayed in Contacts.
+   */
+  contactTypes?: ContactType[];
 
   /**
    * The extensions of files for which the widget is displayed.
@@ -126,7 +168,7 @@ export interface IInfoPanelWidgetItem {
   itemSecurity?: (FilesSecurity | Security)[];
 
   /**
-   * The identifiers of the files, folders or rooms for which the widget is displayed.
+   * The identifiers of the files, folders, rooms, people or groups for which the widget is displayed.
    * If omitted, the widget is displayed for any item (subject to the other filters).
    */
   itemId?: (number | string)[];

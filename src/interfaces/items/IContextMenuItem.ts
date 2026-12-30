@@ -17,6 +17,7 @@
  */
 
 import {
+  ContactType,
   Devices,
   FilesExst,
   FilesType,
@@ -31,14 +32,15 @@ import { IMessage } from "../utils";
 
 type GroupItem = {
   /**
-   * The id of the selected entity (files/folders/rooms)
+   * The id of the selected entity (files/folders/rooms/people/groups)
    */
   id: number | string;
   /**
    * The type of selected entity.
-   * Can be used to recognize entities in a group of selected files/folders/rooms.
+   * Can be used to recognize entities in a group of selected files/folders/rooms/people/groups.
+   * Only an item with `contactTypes` gets `member`, `guest` and `group`.
    */
-  itemType: "file" | "folder" | "room";
+  itemType: "file" | "folder" | "room" | "member" | "guest" | "group";
 };
 
 /**
@@ -161,6 +163,35 @@ type GroupItem = {
  *   }
  * };
  * ```
+ *
+ * @example
+ *
+ * Calling the members from Contacts: one of them, or several selected ones
+ *
+ * ```typescript
+ * const callMember: IContextMenuItem = {
+ *   key: "call-member",
+ *   label: "Call",
+ *   icon: "call-icon.svg",
+ *   fileType: [],
+ *   contactTypes: [ContactType.member],
+ *   onItemClick: async (userId) => {
+ *     await startCall([userId]);
+ *   }
+ * };
+ *
+ * const callMembers: IContextMenuItem = {
+ *   key: "call-members",
+ *   label: "Call",
+ *   icon: "call-icon.svg",
+ *   isGroupAction: true,
+ *   fileType: [],
+ *   contactTypes: [ContactType.member],
+ *   onGroupClick: async (users) => {
+ *     await startCall(users.map((user) => user.id));
+ *   }
+ * };
+ * ```
  */
 
 export interface IContextMenuItem {
@@ -198,7 +229,7 @@ export interface IContextMenuItem {
 
   /**
    * Callback invoked when the action is triggered for a single selected
-   * file, folder, or room. Supports both string and number identifiers.
+   * file, folder, room, person or group. Supports both string and number identifiers.
    *
    * @param id The identifier of the selected item (string or number).
    *
@@ -213,14 +244,15 @@ export interface IContextMenuItem {
 
   /**
    * Callback invoked when the action is triggered for multiple selected
-   * files, folders, or rooms.
+   * files, folders, rooms, people or groups.
    *
    * @param items The selected entities passed as an array of `GroupItem`.
    *
    * @remarks
    * Each `GroupItem` in `items` exposes the entity `id` (`number` or `string`)
    * and its `itemType` (`"file"`, `"folder"`, or `"room"`), so files, folders,
-   * and rooms can be distinguished within the selection.
+   * and rooms can be distinguished within the selection. For an item with `contactTypes`,
+   * it is also `"member"`, `"guest"` or `"group"`.
    *
    * To make the action appear in the group actions menu, set `isGroupAction` to `true`.
    * When `isGroupAction` is `true`, the action will not be shown for single selected items.
@@ -231,7 +263,7 @@ export interface IContextMenuItem {
 
   /**
    * Indicates whether this item should be displayed in the group actions
-   * context menu when multiple files, folders, or rooms are selected.
+   * context menu when multiple files, folders, rooms, people or groups are selected.
    */
   isGroupAction?: boolean;
 
@@ -255,7 +287,8 @@ export interface IContextMenuItem {
   /**
    * The types of files where the current item will be displayed in the context menu.
    * Presently the following file types are available: room, file, folder, image, video.
-   * If this parameter is not specified, then the current context menu item will be displayed in any file type.
+   * If this parameter is not specified, then the current context menu item will be displayed in any file type,
+   * or only in Contacts if `contactTypes` is specified.
    *
    * @remarks
    * The five values are mutually exclusive here — an image is tested as
@@ -264,6 +297,23 @@ export interface IContextMenuItem {
    * them differently: see [`IInfoPanelItem`](IInfoPanelItem.md).
    */
   fileType?: FilesType[];
+
+  /**
+   * The people and groups of the Contacts section where the current item will be displayed in the context menu.
+   * Presently the following types are available: member, guest, group.
+   * If this parameter is not specified, then the current context menu item will not be displayed in Contacts.
+   *
+   * @remarks
+   * Of the other filters, only `usersTypes`, `devices` and `itemId` are checked in Contacts.
+   *
+   * A nested item without its own `contactTypes` is displayed for the same people and groups as its parent,
+   * unless its own `fileType` lists any types: then it is not displayed in Contacts. A nested item is never
+   * displayed where its parent is not.
+   *
+   * Available from version 4.1. Earlier versions ignore it and display the item for files, folders and
+   * rooms, so set `fileType: []` on an item that is only for Contacts.
+   */
+  contactTypes?: ContactType[];
 
   /**
    * Specifies elements as submenus.
@@ -306,13 +356,14 @@ export interface IContextMenuItem {
    * - `top` — inserted at the very beginning of the menu, before all other items in the top block.
    * - `topLast` — inserted at the end of the top block, just before the first separator.
    * - If not specified, the item is placed inside the "More Options" submenu (default behavior).
+   *   In Contacts, where the menu has no such submenu, it is placed inside the top block.
    *
    * Only applies to root-level items. Nested items (`items[]`) ignore this property.
    */
   placement?: "top" | "topLast";
 
   /**
-   * The identifiers of specific files, folders, or rooms where this item will be displayed in the context menu.
+   * The identifiers of specific files, folders, rooms, people or groups where this item will be displayed in the context menu.
    * If specified, the item is shown only for entities whose ID is included in this list.
    * If this parameter is not specified, the item will be displayed for all entities (subject to other filters).
    */

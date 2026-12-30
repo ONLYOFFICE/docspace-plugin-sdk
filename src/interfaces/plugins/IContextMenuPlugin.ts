@@ -19,7 +19,8 @@
 import { IContextMenuItem } from "../items";
 
 /**
- * The plugin that is embedded in the context menu of files, folders, rooms, images, video (audio).
+ * The plugin that is embedded in the context menu of files, folders, rooms, images, video (audio),
+ * and of the people and groups in Contacts.
  *
  * @example
  *

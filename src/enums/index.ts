@@ -40,6 +40,7 @@ import { RoomSearchArea, RoomsType } from "./Rooms";
 import { Section } from "./Section";
 import { ThemeBase } from "./Theme";
 import { SettingsSection } from "./SettingsSection";
+import { ContactType } from "./ContactType";
 
 export {
   Actions,
@@ -60,5 +61,6 @@ export {
   RoomsType,
   Section,
   ThemeBase,
-  SettingsSection
+  SettingsSection,
+  ContactType
 };

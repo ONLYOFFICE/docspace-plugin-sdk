@@ -90,12 +90,21 @@
   `INotificationCardButton`), `Actions.closeNotificationCard` with `IMessage.notificationCardId`,
   and `showNotificationCard` and `closeNotificationCard` in `PluginActions` — a card in the corner
   of any page that asks the user for an answer: an incoming call, a request for approval
+- Add `contactTypes` (`ContactType`) to `IContextMenuItem` — the item is shown in the context menu of
+  the listed people and groups in Contacts; `itemType` in `onGroupClick` can be `member`, `guest`
+  or `group`. An item without `contactTypes` stays out of Contacts
+- Add `contactTypes` to `IInfoPanelWidgetItem` — the widget is shown under the name of a person or
+  a group in Contacts and reads them from `currentContact` (`TCurrentContact`) of
+  `usePluginRuntime`
 
 ## Changed
 
 - Plugin settings are capped at 4096 characters instead of 255 from version 4.1
 - `Actions.navigate` and `PluginActions.navigate` close the sidebar on a phone and replace the
   history entry, instead of adding one, for a path that is already open, from version 4.1
+- The type of `itemType` in `onGroupClick` of `IContextMenuItem` also includes `member`, `guest` and
+  `group`. Only an item with `contactTypes` gets these values, so the other items work as before, but
+  code that repeats the former three values in a type of its own may need the new ones to compile
 
 ## Fixed
 

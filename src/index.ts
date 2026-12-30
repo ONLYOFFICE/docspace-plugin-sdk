@@ -93,7 +93,8 @@ import {
   RoomsType,
   Section,
   ThemeBase,
-  SettingsSection
+  SettingsSection,
+  ContactType
 } from "./enums";
 
 import {
@@ -284,6 +285,7 @@ export {
   Section,
   ThemeBase,
   SettingsSection,
+  ContactType,
   TSelector,
   TBaseSelector,
   TFilesSelector,
